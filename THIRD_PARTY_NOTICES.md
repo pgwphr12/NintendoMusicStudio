@@ -129,3 +129,7 @@ The bundled Gb_Snd_Emu0.2.0 from viogsf is also adapted into the GME GBS APU. Co
 
 ### MesenCE equalizer / Orfanidis filter bank (1.6.2-8)
 GPL-3.0 as distributed by nesdev-org/MesenCE, commit4b8a196e299b3de297b204fd1208d2981562c89b. Attribution: Mesen/Sour and MesenCE contributors; original repository README and LICENSE preserved. Runtime uses the unmodified Utilities/Audio/orfanidis_eq.h; Equalizer.cpp/.h are unmodified test-only reference sources. Full corresponding component source/provenance: third_party/mesence-eq. Own native GUI/integration implements MesenCE control semantics. Full terms: licenses/MesenCE-GPL-3.0.txt. No new audio driver/DLL or music assets.
+
+
+## 1.6.4b app-local Windows runtime
+The playback decoder implementations are now in NMSPlayback.dll; SDL2 is in SDL2.dll. Their existing component licenses and corresponding sources below remain applicable. The app-local Microsoft VC143 runtime DLLs are Microsoft redistributable runtime components, not covered by this project's GPL license. Windows system DLLs and user sound banks are not included.

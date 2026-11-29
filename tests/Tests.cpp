@@ -812,17 +812,17 @@ int wmain(int argc, wchar_t **argv) {
         }
         require(argc == 2, "Fixture directory required");
         std::filesystem::path root = argv[1];
-        formatTests(root);
-        segaTests(root);
-        newAudioTests(root);
-        psfTests(root);
-        folderPlaylistTests(root);
-        dsOneShotTest(root);
-        outputFormatTests(root);
+        std::cerr << "Phase: formatTests\n"; formatTests(root);
+        std::cerr << "Phase: segaTests\n"; segaTests(root);
+        std::cerr << "Phase: newAudioTests\n"; newAudioTests(root);
+        std::cerr << "Phase: psfTests\n"; psfTests(root);
+        std::cerr << "Phase: folderPlaylistTests\n"; folderPlaylistTests(root);
+        std::cerr << "Phase: dsOneShotTest\n"; dsOneShotTest(root);
+        std::cerr << "Phase: outputFormatTests\n"; outputFormatTests(root);
         bufferTests();
-        levelTests(root);
+        std::cerr << "Phase: levelTests\n"; levelTests(root);
         effectsTests();
-        playerTests(root);
+        std::cerr << "Phase: playerTests\n"; playerTests(root);
         return 0;
     } catch (const std::exception &e) {
         std::cerr << "FAIL: " << e.what() << "\n";

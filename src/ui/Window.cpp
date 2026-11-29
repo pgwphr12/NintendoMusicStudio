@@ -1,4 +1,5 @@
 #include "Window.hpp"
+#include "app/Updates.hpp"
 #include "ToolLayout.hpp"
 #include "UiLanguage.hpp"
 #include "ChannelLayout.hpp"
@@ -184,7 +185,7 @@ void Window::showAbout() {
             auto font = GetStockObject(DEFAULT_GUI_FONT);
             HWND body = CreateWindowExW(
                 WS_EX_CLIENTEDGE, L"EDIT",
-                L"Nintendo Music Studio 1.6.4\r\n\r\n재생 · 파형/스펙트럼 · 채널 음량/음소거 · 폴더 "
+                L"Nintendo Music Studio 1.6.4b\r\n\r\n재생 · 파형/스펙트럼 · 채널 음량/음소거 · 폴더 "
                 L"재생\r\n\r\n"
                 L"NSF/NSFE · SPC · GBS · GSF · 2SF · USF · BCSTM/BCWAV · BRSTM/BNS · ADX · VGM/VGZ\r\n"
                 L"Wii/GameCube: 검증된 BRSTM/BNS/ADX 스트림 파일만. 디스크 이미지/ROM 음악 추출은 미지원\r\n"
@@ -206,6 +207,8 @@ void Window::showAbout() {
                 if(value&&bytes){SendMessageW(body,EM_SETLIMITTEXT,0x7ffffffe,0);int n=GetWindowTextLengthW(body);std::wstring contents(n+1,0);GetWindowTextW(body,contents.data(),n+1);contents.resize(n);contents+=L"\r\n\r\nEmbedded component notices / licenses:\r\n";contents+=wide(std::string(static_cast<const char*>(value),bytes));setUiText(body,contents.c_str());}
             }
             SendMessageW(body, WM_SETFONT, reinterpret_cast<WPARAM>(font), TRUE);
+            HWND update=CreateWindowW(L"BUTTON",L"업데이트 확인 / Check updates",WS_CHILD|WS_VISIBLE|WS_TABSTOP,12,285,260,32,h,reinterpret_cast<HMENU>(3001),nullptr,nullptr);
+            SendMessageW(update,WM_SETFONT,reinterpret_cast<WPARAM>(font),TRUE);
             HWND close =
                 CreateWindowW(L"BUTTON", L"닫기", WS_CHILD | WS_VISIBLE | WS_TABSTOP, 522, 285, 100,
                               32, h, reinterpret_cast<HMENU>(IDCANCEL), nullptr, nullptr);
@@ -218,10 +221,12 @@ void Window::showAbout() {
             auto px=[&](int n){return MulDiv(n,toolDpi(h),96);};
             MoveWindow(GetDlgItem(h, 1), px(12), px(12), std::max(px(40), width - px(24)),
                        std::max(px(40), height - px(68)), TRUE);
+            MoveWindow(GetDlgItem(h,3001),px(12),std::max(px(52),height-px(44)),std::min(px(260),std::max(px(80),width-px(145))),px(32),TRUE);
             MoveWindow(GetDlgItem(h, IDCANCEL), std::max(px(12), width - px(112)),
                        std::max(px(52), height - px(44)), px(100), px(32), TRUE);
             return 0;
         }
+        if(message==WM_COMMAND&&LOWORD(a)==3001){updates::manual(self->hwnd_);return 0;}
         if (message == WM_CLOSE || (message == WM_COMMAND && LOWORD(a) == IDCANCEL)) {
             DestroyWindow(h);
             return 0;
@@ -311,7 +316,7 @@ bool Window::open(const std::filesystem::path &p) {
         virtualMidiLoaded_.clear();virtualMidiPending_.clear();virtualMidiFailed_.clear();virtualMidiError_.clear();
         loadChannelWaveformZooms();
         setUiText(hwnd_,
-                       (L"Nintendo Music Studio · 1.6.4 — " + file_.filename().wstring()).c_str());
+                       (L"Nintendo Music Studio · 1.6.4b — " + file_.filename().wstring()).c_str());
         playlist_ = std::move(playlist);
         // Opening any supported music file, including a dropped stream, starts playback.
         player_.play();
@@ -345,7 +350,7 @@ void Window::selectFolder(size_t index, bool play) {
     playlist_.current = index;
     file_ = path;
     loadChannelWaveformZooms();
-    setUiText(hwnd_, (L"Nintendo Music Studio · 1.6.4 — " + file_.filename().wstring()).c_str());
+    setUiText(hwnd_, (L"Nintendo Music Studio · 1.6.4b — " + file_.filename().wstring()).c_str());
 
     drag_ = -1;
     message_.clear();
@@ -1710,7 +1715,7 @@ int Window::run(HINSTANCE instance, const std::filesystem::path &initial,
     RegisterClassW(&wc);
     RECT r{0, 0, width, height};
     AdjustWindowRect(&r, WS_OVERLAPPEDWINDOW, FALSE);
-    hwnd_ = CreateWindowW(wc.lpszClassName, L"Nintendo Music Studio · 1.6.4", WS_OVERLAPPEDWINDOW,
+    hwnd_ = CreateWindowW(wc.lpszClassName, L"Nintendo Music Studio · 1.6.4b", WS_OVERLAPPEDWINDOW,
                           screenshot.empty() ? CW_USEDEFAULT : -20000,
                           screenshot.empty() ? CW_USEDEFAULT : -20000, r.right - r.left,
                           r.bottom - r.top, nullptr, nullptr, instance, this);

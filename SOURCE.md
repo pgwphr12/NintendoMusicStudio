@@ -153,3 +153,14 @@ Owned implementation: `src/visualizer/AudioTap.hpp`, `Spectrum.hpp`, `src/ui/Spe
 
 `Registry.cpp` signature-detects Wii RSTM/BRSTM, BNS (including IMD5-wrapped BNS), and CRI ADX, then routes them through the existing `StreamBackend`/vgmstream. `FolderPlaylist.cpp` includes `.brstm`, `.bns`, and `.adx`. `Window::setWaveformZoomStep` drives the persistent remote 0.5×–32× control in whole 1× steps. No disc-image/ROM extraction, user assets, or new dependency is included. Local corpus evidence is in `docs/GAMECUBE-WII-1.6.3-beta-9.json`.
 
+
+
+## 1.6.4b DLL and Setup build
+Configure Windows x64 with CMake and BUILD_TESTING=ON, then build NintendoGameMusicViewer in Release. The complete decoder core is linked into NMSPlayback.dll with /MD and CMake automatic exports; third-party cores retain their source and licenses. Build the installer with:
+
+python tools/windows/build_setup.py <CMake-build-directory> <new-output-directory>
+
+This uses the .NET Framework csc.exe, Windows Forms, and installed Microsoft VC143 app-local redistributable DLLs. No installer framework or compiler is downloaded. Windows .NET Framework 4.x is required by Setup/maintenance. Runtime DLLs and their full corresponding playback sources ship separately from user music. Source ZIP contains no user ROMs, music or sound banks.
+
+
+The standard wizard uses NSIS3.11, not the earlier custom managed setup window. Download the official ZIP from https://downloads.sourceforge.net/project/nsis/NSIS%203/3.11/nsis-3.11.zip and verify SHA256 c7d27f780ddb6cffb4730138cd1591e841f4b7edb155856901cdf5f214394fa1. Extract it without installing tools on the machine; pass the makensis.exe full path as the third argument to tools/windows/build_setup.py. Installer.nsi provides the standard pages; Setup.cs is the internal transactional installation/update helper. Microsoft .NET Framework4.x is required by that helper. No administrator rights or system runtime installation are required.

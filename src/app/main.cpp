@@ -1,4 +1,5 @@
 #include "ui/Window.hpp"
+#include "Updates.hpp"
 #include "WindowsIntegration.hpp"
 #include <shellapi.h>
 #include <shobjidl.h>
@@ -38,6 +39,7 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int) {
         LocalFree(raw);
         ngmv::desktop::InstanceGate gate;
         if (screenshot.empty() && gate.forwardOrBecomePrimary(input)) return 0;
+        if(screenshot.empty()&&!ngmv::desktop::automatedSession()&&ngmv::updates::startup())return 0;
         SetCurrentProcessExplicitAppUserModelID(L"NintendoMusicStudio");
         ngmv::Window app;
         return app.run(instance, input, screenshot, width, height, recording, playInitial);

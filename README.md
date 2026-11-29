@@ -1,4 +1,6 @@
-## Nintendo Music Studio 1.6.4
+## Nintendo Music Studio 1.6.4b
+
+Android용 첫 테스트 포트는 [android/README.md](android/README.md)를 참고하세요. Windows판은 유지되며, Android판은 현재 NSF/NSFE·GBS·SPC·지원 VGM/VGZ와 채널별 파형·음량·곡 전환만 연결된 별도 테스트 빌드입니다.
 
 GBS CPU가 모든 명령을4클록으로 처리하던 것을 실제 명령별 시간으로 바꿔, CPU 타이밍으로 출력하는 피카츄 음성의 재생 간격을 수정했습니다. 고주파 웨이브의 실제 데이터 평균도 반영해 피카츄 보이스처럼 NR32로 재생하는 음성의 잘못된 감쇠를 수정했습니다. 리모컨의 표기는 **구 파형 움직임**으로 줄였으며 동작은 같습니다. [1.6.4 변경 사항](RELEASE-NOTES-1.6.4.md)
 
@@ -99,7 +101,7 @@ Windows x64용 게임 음악·일반 오디오·MIDI 플레이어입니다. 이�
 
 ## 실행
 
-ZIP을 풀고 **NintendoMusicStudio.exe**를 실행하세요. 별도 DLL 설치가 필요 없습니다. 기존 설정과 이전 실행본을 보존하며, 원본 음악과 ROM을 수정하지 않습니다.
+**NintendoMusicStudio-1.6.4b-Windows-x64-Setup.exe**를 실행해 설치하세요. NintendoMusicStudio.exe와 NMSPlayback.dll·VC143 런타임 DLL은 같은 폴더에 설치됩니다. EXE만 따로 옮기지 마세요. 기존 설정과 이전 실행본을 보존하며, 원본 음악과 ROM을 수정하지 않습니다.
 
 ## 주요 조작
 
@@ -120,3 +122,29 @@ ROM 직접 재생은 GBA13개 검증 프로필 및 SMB1 계열 NES NROM32 프로
 [LICENSE](LICENSE), [구성요소 고지](THIRD_PARTY_NOTICES.md), [대응 소스·빌드 방법](SOURCE.md), [검증 범위](VALIDATION.md)를 확인하세요. 실행본과 같은 릴리스의 **NintendoMusicStudio-1.6.2-Source.zip**에 수정본과 전체 대응 소스를 제공합니다. 게임 음원·ROM·BIOS·사용자 사운드폰트·설정은 포함하지 않습니다. 디지털 서명은 없습니다.
 
 이전 테스트 기록은 docs/PRE-RELEASE-162-README.md 및 각 릴리스 노트에 보존했습니다. 앞으로 테스트본 표기는 **1.6.3-1 beta** 형식입니다.
+
+
+# Nintendo Music Studio 1.6.4b
+
+- 재생·디코더 코드를 NMSPlayback.dll로 분리하고 오디오 출력은 SDL2.dll로 분리했습니다. EXE와 모든 DLL은 같은 설치 폴더에 있습니다.
+- Windows x64 Setup 설치본을 제공합니다. 사용자별 설치·시작 메뉴·앱 제거를 지원합니다.
+- 실행 시 업데이트를 확인합니다. 새 버전이 있으면 설치 여부를 묻고, 승인 후 공개 GitHub Setup을 내려받아 SHA-256을 확인합니다.
+- 플레이어 정보(F1)에 업데이트 확인 버튼을 추가했습니다.
+- 기존 사용자 설정과 음악 파일을 보존합니다. 기존 1.6.4 재생 코어와 음색·효과 알고리즘은 유지합니다.
+
+## English
+
+- Moved the playback/decoder code into NMSPlayback.dll and audio output into SDL2.dll beside the player EXE. Microsoft VC143 runtime DLLs are shipped alongside it.
+- Added a per-user Windows x64 Setup installer, Start menu shortcut and uninstaller.
+- Added startup update checks and a manual check in About (F1). A newer published Setup is downloaded only after confirmation and verified against GitHub's SHA-256 asset digest.
+- Preserved existing preferences, music files and the 1.6.4 playback algorithms.
+
+Update source: https://github.com/pgwphr12/NintendoMusicStudio/releases/latest
+Setup asset naming: NintendoMusicStudio-<version>-Windows-x64-Setup.exe. Publish as a non-prerelease with a GitHub SHA-256 digest.
+This build is unsigned. It does not upload releases or alter drivers/system Windows features.
+
+
+1.6.4b의 디코더들은 개별 회사별 DLL 대신 NMSPlayback.dll 하나에 묶여 있습니다. SDL2.dll은 오디오 출력을 담당합니다. 모든 DLL은 EXE 바로 옆에 설치됩니다. Windows 시스템 DLL은 복사하지 않습니다. Setup과 업데이트 확인은 Windows .NET Framework 4.x를 사용합니다.
+
+
+1.6.4b Setup uses the standard NSIS installation wizard: Welcome → License → Installation folder → Install → Finish, with the standard uninstall wizard. It installs the same player/DLLs and keeps the existing update check.
