@@ -17,7 +17,10 @@ VIAddVersionKey "LegalCopyright" "Nintendo Music Studio contributors"
 !define MUI_UNICON "${APPICON}"
 !define MUI_ABORTWARNING
 !define MUI_FINISHPAGE_RUN "$INSTDIR\NintendoMusicStudio.exe"
-!define MUI_FINISHPAGE_RUN_TEXT "Nintendo Music Studio 실행 / Launch Nintendo Music Studio"
+!define MUI_FINISHPAGE_RUN_TEXT "$(FinishRun)"
+!define MUI_FINISHPAGE_SHOWREADME
+!define MUI_FINISHPAGE_SHOWREADME_TEXT "$(FinishDesktop)"
+!define MUI_FINISHPAGE_SHOWREADME_FUNCTION CreateDesktopShortcut
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_LICENSE "${LICENSEFILE}"
 !insertmacro MUI_PAGE_DIRECTORY
@@ -29,7 +32,20 @@ VIAddVersionKey "LegalCopyright" "Nintendo Music Studio contributors"
 !insertmacro MUI_UNPAGE_FINISH
 !insertmacro MUI_LANGUAGE "English"
 !insertmacro MUI_LANGUAGE "Korean"
+LangString FinishRun ${LANG_ENGLISH} "Launch Nintendo Music Studio"
+LangString FinishRun ${LANG_KOREAN} "Nintendo Music Studio 실행"
+LangString FinishDesktop ${LANG_ENGLISH} "Create a desktop shortcut"
+LangString FinishDesktop ${LANG_KOREAN} "바탕 화면에 바로가기 만들기"
 Var ParentPID
+Function CreateDesktopShortcut
+  ClearErrors
+  ExecWait '"$INSTDIR\NMSMaintenance.exe" --desktop --install-dir "$INSTDIR"' $0
+  IfErrors desktopfailed
+  IntCmp $0 0 desktopdone
+ desktopfailed:
+  MessageBox MB_ICONEXCLAMATION "Could not create the desktop shortcut."
+ desktopdone:
+FunctionEnd
 Function .onInit
   System::Call 'kernel32::GetUserDefaultUILanguage()i.r0'
   StrCmp $0 1042 0 +2
@@ -51,6 +67,9 @@ Function .onInit
  waited:
 FunctionEnd
 Section "Nintendo Music Studio" SEC_MAIN
+!ifdef NMS_FINISH_TEST
+  Return
+!endif
   InitPluginsDir
   SetOutPath "$PLUGINSDIR\payload"
   File /r "${RUNTIME}\*"

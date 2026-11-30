@@ -14,11 +14,11 @@ for name in ['msvcp140.dll','msvcp140_1.dll','msvcp140_2.dll','msvcp140_atomic_w
 for name in ['README.md','README.en.md','LICENSE','THIRD_PARTY_NOTICES.md','SOURCE.md','RELEASE.json','CHANGELOG.md','RELEASE-NOTES-1.6.4b.md','LICENSE-REVIEW.md','LICENSE-INVENTORY.json']:
  shutil.copy2(src/name,runtime/name)
 shutil.copytree(src/'licenses',runtime/'licenses',dirs_exist_ok=True)
-manifest={p.relative_to(runtime).as_posix():sha(p.read_bytes()) for p in sorted(runtime.rglob('*')) if p.is_file()}
+manifest={p.relative_to(runtime).as_posix():sha(p.read_bytes()) for p in sorted(runtime.rglob('*')) if p.is_file() and p.name != "NMSMaintenance.exe"}
 csc='C:/Windows/Microsoft.NET/Framework64/v4.0.30319/csc.exe'
 common=[csc,'/nologo','/target:winexe','/platform:x64','/optimize+','/codepage:65001','/reference:System.Windows.Forms.dll','/reference:System.Drawing.dll','/reference:System.Web.Extensions.dll','/reference:System.IO.Compression.dll','/reference:System.IO.Compression.FileSystem.dll','/win32icon:'+str(src/'src/app/resources/viewer.ico')]
 maintenance=gen/'maintenance-manifest.json';maintenance.write_text(json.dumps(manifest),encoding='utf-8')
-subprocess.run(common+['/resource:'+str(maintenance)+',manifest','/out:'+str(runtime/'NMSMaintenance.exe'),str(src/'tools/windows/Setup.cs')],check=True)
+subprocess.run(common+['/resource:'+str(maintenance)+',manifest','/out:'+str(runtime/'NMSMaintenance.exe'),str(src/'tools/windows/Setup.cs'),str(src/'tools/windows/FileTypes.cs')],check=True)
 manifest['NMSMaintenance.exe']=sha((runtime/'NMSMaintenance.exe').read_bytes())
 full=gen/'manifest.json';full.write_text(json.dumps(manifest),encoding='utf-8')
 setup=out/'NintendoMusicStudio-1.6.4b-Windows-x64-Setup.exe'

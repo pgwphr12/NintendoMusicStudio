@@ -19,3 +19,10 @@ This build is unsigned. It does not upload releases or alter drivers/system Wind
 
 
 1.6.4b Setup uses the standard NSIS installation wizard: Welcome → License → Installation folder → Install → Finish, with the standard uninstall wizard. It installs the same player/DLLs and keeps the existing update check.
+
+
+## Same-version Setup improvement
+- Short localized launch caption; independent default-checked desktop shortcut option.
+- Register supported file type capabilities during installation; preserve Windows defaults and UserChoice.
+- Remove only registrations still owned by this installation and matching desktop shortcuts.
+- Version remains 1.6.4b; playback binaries unchanged.

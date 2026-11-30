@@ -1,0 +1,25 @@
+Nintendo Music Studio 1.6.4b Windows Setup
+
+Prerequisites: Windows x64, Python 3, .NET Framework 4.x compiler,
+Visual Studio 2022 VC143 runtime redistributable files, NSIS 3.11,
+and the native Release build from this complete corresponding source.
+
+python tools/windows/build_setup.py <native-build-dir> <new-output-dir> <makensis.exe>
+
+The native build must provide bin/Release/NintendoMusicStudio.exe,
+bin/Release/NMSPlayback.dll and _deps/sdl-build/Release/SDL2.dll.
+The packaging script compiles Setup.cs AND FileTypes.cs into NMSMaintenance.exe.
+Do not compile Setup.cs alone. Generated manifests contain exact payload SHA-256.
+Keep Installer.nsi encoded as UTF-8 with BOM for localized captions.
+
+Setup registers per-user file capabilities and Open With candidates; it does not
+write extension defaults, UserChoice, or Windows protected association hashes.
+Desktop shortcut creation runs only when its Finish-page option is selected.
+No certificate/signature is included in this release.
+
+Validation sources: tests/SetupTests.cs, tests/WizardTests.cs, tests/FinishTests.cs.
+SetupTests uses a unique registry prefix and supplied own test folders; it never
+registers actual user associations. WizardTests cancels before installation.
+For FinishTests only, compile the SAME NSIS script with /DNMS_FINISH_TEST:
+this bypasses the installation section. Never use that definition for releases.
+The test unchecks both finish actions before closing and does not launch the app.

@@ -1,5 +1,7 @@
 ## Nintendo Music Studio 1.6.4b
 
+The final Setup page provides independent, default-checked launch and desktop shortcut options. Setup registers the 25 supported file types as Windows Default apps candidates without changing existing defaults. Select Nintendo Music Studio in Windows Settings when desired. Existing 1.6.4b users must run this improved same-version Setup manually.
+
 GBS CPU timing now uses the implemented instructions’ actual machine-cycle durations instead of a fixed4cycles per opcode, correcting CPU-timed PCM voice playback. Game Boy high-frequency wave playback also uses the actual active wave-table average, fixing attenuation of NR32 PCM speech such as Pikachu voices. The legacy option is shortened to “Legacy waveform”; behavior is unchanged. See RELEASE-NOTES-1.6.4.md.
 
 - English is the default when no language preference exists. Saved Korean/English choices remain unchanged.

@@ -1,3 +1,8 @@
+## 1.6.4b Setup improvement (version unchanged)
+
+- Finish-page launch and desktop shortcut choices; short localized labels.
+- Supported file registration in Setup; existing defaults remain user-controlled.
+
 # Nintendo Music Studio 1.6.4b
 
 - 재생·디코더 코드를 NMSPlayback.dll로 분리했습니다. EXE와 모든 DLL은 같은 설치 폴더에 있습니다.
