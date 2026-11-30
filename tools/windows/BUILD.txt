@@ -12,6 +12,9 @@ The packaging script compiles Setup.cs AND FileTypes.cs into NMSMaintenance.exe.
 Do not compile Setup.cs alone. Generated manifests contain exact payload SHA-256.
 Keep Installer.nsi encoded as UTF-8 with BOM for localized captions.
 
+The custom page after the directory page allows skipping all registration or
+choosing individual extensions. It passes --file-types as an explicit comma list.
+No --file-types argument means no file registration in the maintenance CLI.
 Setup registers per-user file capabilities and Open With candidates; it does not
 write extension defaults, UserChoice, or Windows protected association hashes.
 Desktop shortcut creation runs only when its Finish-page option is selected.

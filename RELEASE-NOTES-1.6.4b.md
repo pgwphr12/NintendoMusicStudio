@@ -23,6 +23,6 @@ This build is unsigned. It does not upload releases or alter drivers/system Wind
 
 ## Same-version Setup improvement
 - Short localized launch caption; independent default-checked desktop shortcut option.
-- Register supported file type capabilities during installation; preserve Windows defaults and UserChoice.
+- A dedicated page after the installation directory lets you skip registration or choose individual extensions; preserve Windows defaults and UserChoice.
 - Remove only registrations still owned by this installation and matching desktop shortcuts.
 - Version remains 1.6.4b; playback binaries unchanged.

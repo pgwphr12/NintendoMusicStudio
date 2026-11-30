@@ -1,7 +1,7 @@
 ## 1.6.4b Setup improvement (version unchanged)
 
 - Finish-page launch and desktop shortcut choices; short localized labels.
-- Supported file registration in Setup; existing defaults remain user-controlled.
+- Dedicated optional extension selection page in Setup; existing defaults remain user-controlled.
 
 # Nintendo Music Studio 1.6.4b
 

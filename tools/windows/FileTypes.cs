@@ -6,11 +6,12 @@ internal static class FileTypes {
  public static int TestFailAfterWrites;
  public static readonly string[] Extensions="nsf nsfe spc gbs gsf minigsf 2sf mini2sf usf miniusf bcstm bcwav brstm bns adx vgm vgz mp3 wav ogg flac mid midi gba nes".Split(' ');
  public sealed class Value {public string Key,Name,Text;public Value(string k,string n,string t){Key=(TestPrefix??"")+k;Name=n;Text=t;}}
- public static List<Value> Plan(string root){
+ public static List<Value> Plan(string root){return PlanSelected(root,Extensions);}
+ public static List<Value> PlanSelected(string root,string[] selected){
   string exe=Path.Combine(Path.GetFullPath(root),"NintendoMusicStudio.exe"),q=Product.Quote(exe),cmd=q+" --play \"%1\"";
   string caps=@"Software\NintendoMusicStudio\Capabilities",apps=@"Software\Classes\Applications\NintendoMusicStudio.exe";
   var v=new List<Value>{new Value(caps,"ApplicationName",Product.Name),new Value(caps,"ApplicationDescription","NES, SNES, Game Boy, GBA, DS, Nintendo 64, 3DS, SMS and Mega Drive game music, MIDI and ordinary audio"),new Value(caps,"ApplicationIcon",q+",0"),new Value(@"Software\RegisteredApplications","NintendoMusicStudio",caps),new Value(apps,"FriendlyAppName",Product.Name),new Value(apps+@"\DefaultIcon","",q+",0"),new Value(apps+@"\shell\open\command","",cmd),new Value(@"Software\Microsoft\Windows\CurrentVersion\App Paths\NintendoMusicStudio.exe","",exe)};
-  foreach(string ext in Extensions){string e="."+ext,id="NintendoMusicStudio"+e,key=@"Software\Classes\"+id;
+  foreach(string ext in selected){string e="."+ext,id="NintendoMusicStudio"+e,key=@"Software\Classes\"+id;
    v.Add(new Value(key,"","Nintendo Game Music ("+e+")"));v.Add(new Value(key+@"\DefaultIcon","",q+",0"));v.Add(new Value(key+@"\shell\open\command","",cmd));v.Add(new Value(caps+@"\FileAssociations",e,id));v.Add(new Value(@"Software\Classes\"+e+@"\OpenWithProgids",id,""));v.Add(new Value(apps+@"\SupportedTypes",e,""));
   }return v;
  }
@@ -20,7 +21,9 @@ internal static class FileTypes {
  public sealed class Transaction {
   sealed class Old {public Value V;public bool Exists;public object Data;public RegistryValueKind Kind;}
   readonly List<Old> old=new List<Old>();readonly List<string> created=new List<string>();
-  public void Apply(string root){int writes=0;foreach(var v in Plan(root)){
+  public void Apply(string root){ApplyValues(Plan(root));}
+  public void ApplySelected(string root,string csv){var selected=(csv??"").Split(new[]{','},StringSplitOptions.RemoveEmptyEntries).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();if(selected.Any(x=>!Extensions.Contains(x,StringComparer.Ordinal)))throw new IOException("Unsupported file registration option.");if(selected.Length>0)ApplyValues(PlanSelected(root,selected));}
+  void ApplyValues(List<Value> values){int writes=0;foreach(var v in values){
    string path=v.Key;while(path.Contains("\\")){using(var k=Registry.CurrentUser.OpenSubKey(path)){if(k!=null)break;}created.Add(path);path=path.Substring(0,path.LastIndexOf('\\'));}
    using(var k=Registry.CurrentUser.CreateSubKey(v.Key)){bool exists=k.GetValueNames().Contains(v.Name,StringComparer.OrdinalIgnoreCase);old.Add(new Old{V=v,Exists=exists,Data=exists?k.GetValue(v.Name,null,RegistryValueOptions.DoNotExpandEnvironmentNames):null,Kind=exists?k.GetValueKind(v.Name):RegistryValueKind.String});k.SetValue(v.Name,v.Text,RegistryValueKind.String);}
    if(TestFailAfterWrites>0&&++writes==TestFailAfterWrites)throw new IOException("Injected registration failure.");
