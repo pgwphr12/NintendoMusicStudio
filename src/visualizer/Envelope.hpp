@@ -33,4 +33,16 @@ class WaveformTransition {
 public:
     void apply(std::vector<EnvelopePoint>&,double elapsed,bool playing);
 };
+// Legacy pixel buckets with a separate fractional central rising-edge trigger.
+// No standard shape tracker or temporal waveform morphing.
+class OtherWaveform {
+    std::array<float,32> triggerReference_{};
+    size_t triggerWindow_ = 0;
+    bool triggerReady_ = false;
+    bool initialized_ = false;
+    float mean_ = 0, peak_ = 0;
+public:
+    std::vector<EnvelopePoint> render(const std::vector<float>&, size_t columns,
+                                      size_t window, double elapsed);
+};
 } // namespace ngmv

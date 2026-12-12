@@ -1,6 +1,42 @@
-## Nintendo Music Studio 1.6.4b
+# Nintendo Music Studio 1.6.5
 
-설치 마지막 화면에서 **실행하기**와 **바탕 화면 바로가기 만들기**를 각각 선택할 수 있습니다(기본 선택). 설치 위치 다음의 **지원 확장자 등록** 화면에서 등록 여부와 개별 확장자를 선택할 수 있습니다. 선택한 확장자만 Windows 기본 앱 후보로 등록합니다. 기존 기본 앱 선택은 바꾸지 않으며, Windows 설정에서 Nintendo Music Studio를 선택할 수 있습니다. 같은 1.6.4b 개선 설치본이므로 기존 1.6.4b 사용자는 새 Setup을 직접 실행해 적용하세요.
+## 기존 여백이 있어도 화면 끝 맞춤
+
+녹화뷰 꾸미기에 파형 좌우 끝 맞춤 옵션을 추가했습니다(기본 켜짐). 이전 설정에 가로 여백이 남아 있어도 바깥 열의 파형은1920 논리 캔버스 양끝까지 그립니다. 이름 위치와 열 사이 간격은 보존합니다. 여백대로 표시하려면 옵션을 끄세요. 이전의 여백 X=0 수동 설정 안내는 이 옵션을 끈 경우에만 해당합니다.1920×1080 및2560×1440, 저장 여백32 조건에서 양끝 픽셀 검사를 통과했습니다. 버전1.6.5 유지.
+
+
+## 흰색 기본 파형과 좌우 끝 정렬
+
+녹화뷰 기본 파형은 흰색입니다. 직접 지정한 채널 색상과 음소거 회색 표시는 유지합니다. 이름 색상을 따로 지정하지 않았다면 파형 색상을 따릅니다. 파형의 좌우 안쪽 여백을 제거했고 새 설정의 가로 외부 여백도0입니다. 기존에 저장한 여백은 보존하므로 화면 끝까지 붙이려면 여백 X를0으로 설정 후 적용하세요. 기존 채널 색상을 흰색 기본값으로 되돌리려면 해당 파형 색상을 비우고 적용하세요. 일반 화면·오디오는 변경하지 않습니다. 버전1.6.5 유지.
+
+
+## 녹화뷰 배경 구분
+
+- 기본 녹화뷰는 검은 전체 배경에 파형과 채널 이름만 표시합니다. 파형 칸 배경은 기본으로 숨깁니다. 녹화뷰에는 격자선도 표시하지 않습니다.
+- 전체 배경색과 파형 칸 배경 설정을 분리했습니다. 리모컨 → 녹화뷰 꾸미기에서 칸 스타일을 기존 교차 색상 / 단색 / 파형 칸 숨기기 중 선택할 수 있습니다. 단색의 칸 색상도 따로 지정합니다.
+- 이전에 지정한 전체 배경색은 보존합니다. 검정으로 되돌리려면 전체 배경색을 비우거나 #000000으로 설정하고 적용하세요. 전체 초기화도 검은 배경·칸 숨김으로 되돌립니다.
+- 일반 화면과 오디오는 변경하지 않습니다. 버전은1.6.5 유지입니다.
+
+
+## 색상 선택 창 보완
+
+- 녹화뷰의 파형·이름·배경 색상 선택 창을 꾸미기 창 앞과 모니터 작업 영역 안에 배치합니다.
+- Windows 색상 창 생성에 실패하면 오류를 표시하며, 색상 코드 직접 입력도 유지합니다.
+- 꾸미기 창의 Tab 키 이동을 지원합니다. 색상 선택 뒤 적용을 누르면 저장됩니다.
+- 실제 Windows 색상 대화상자의 확인·취소·RGB 반영·저장을 일반 창/전체화면에서 검사했습니다(dummy 오디오). 사용자가 보고한 미표시 증상은 테스트 환경에서는 재현되지 않아, 정확한 발생 원인을 확정하지 않았습니다.
+
+
+- **녹화뷰 꾸미기**: 채널별 파형 색상·이름·이름 색상, 글꼴·크기·굵기, 선 굵기, 배경색을 지정할 수 있습니다.
+- 녹화뷰의 열 수·여백·채널 간격과 이름 위치·좌우/상하 오프셋·이름 표시 여부를 조정할 수 있습니다.
+- 리모컨(F12) → **녹화뷰 꾸미기…** → **적용**으로 저장하고, 녹화뷰(F9)에서 확인하세요. 일반 화면과 실제 오디오에는 적용하지 않습니다.
+- 이름을 비우면 원래 이름, 색상을 비우면 기본 색상, 글자 크기0은 자동 맞춤입니다. 채널 초기화·전체 초기화를 지원합니다. 설정은 기존 설정 파일 옆 `.recording` 파일에 별도 저장합니다.
+- **기타 파형**을 별도로 제공합니다. 구 파형의 각진 모양과 중앙 근처 상승 교차점을 유지하며, 실제 샘플의 소수점 위치와 일관된 교차점 선택으로 떨림을 줄입니다. 표준 파형처럼 이전·다음 선의 모양을 섞지 않습니다. 기존 구 파형은 유지합니다.
+- Joyful Start.vgm에서 반복 파형의 서로 다른 교차점을 번갈아 잡던 현상을 줄였습니다. 자연스러운 음색·잡음 변화까지 고정하지 않습니다.
+- 코르스코프의 첫 음 임시 확대와 조용한 구간의 재확대를 제거해 반복음의 표시 크기 변화를 줄였습니다. 새로 더 큰 신호가 나오면 넘침 방지를 위해 축소할 수 있습니다.
+
+검증: 녹화뷰 설정 저장·재실행·초기화·한국어/영어 전환, 일반 화면 적용 전후 픽셀 동일, 재생 상태 불변, 색상/배경 렌더링, Unicode 이름, 잘못된 설정값, 각진 파형/중앙 정렬/60·144Hz 시간 동작, 코르스코프 높이 안정화 검사. UI 검사는 숨김 창과 dummy 오디오를 사용했습니다. 실제 모니터에서의 체감 부드러움과 모든 음원에 대한 검사는 미실시입니다.
+
+---
 
 Android용 첫 테스트 포트는 [android/README.md](android/README.md)를 참고하세요. Windows판은 유지되며, Android판은 현재 NSF/NSFE·GBS·SPC·지원 VGM/VGZ와 채널별 파형·음량·곡 전환만 연결된 별도 테스트 빌드입니다.
 
@@ -103,7 +139,7 @@ Windows x64용 게임 음악·일반 오디오·MIDI 플레이어입니다. 이�
 
 ## 실행
 
-**NintendoMusicStudio-1.6.4b-Windows-x64-Setup.exe**를 실행해 설치하세요. NintendoMusicStudio.exe와 NMSPlayback.dll·VC143 런타임 DLL은 같은 폴더에 설치됩니다. EXE만 따로 옮기지 마세요. 기존 설정과 이전 실행본을 보존하며, 원본 음악과 ROM을 수정하지 않습니다.
+**NintendoMusicStudio-1.6.5h-Windows-x64-Setup.exe**를 실행해 설치하세요. NintendoMusicStudio.exe와 NMSPlayback.dll·VC143 런타임 DLL은 같은 폴더에 설치됩니다. EXE만 따로 옮기지 마세요. 기존 설정과 이전 실행본을 보존하며, 원본 음악과 ROM을 수정하지 않습니다.
 
 ## 주요 조작
 
@@ -126,7 +162,7 @@ ROM 직접 재생은 GBA13개 검증 프로필 및 SMB1 계열 NES NROM32 프로
 이전 테스트 기록은 docs/PRE-RELEASE-162-README.md 및 각 릴리스 노트에 보존했습니다. 앞으로 테스트본 표기는 **1.6.3-1 beta** 형식입니다.
 
 
-# Nintendo Music Studio 1.6.4b
+# Nintendo Music Studio 1.6.5h
 
 - 재생·디코더 코드를 NMSPlayback.dll로 분리하고 오디오 출력은 SDL2.dll로 분리했습니다. EXE와 모든 DLL은 같은 설치 폴더에 있습니다.
 - Windows x64 Setup 설치본을 제공합니다. 사용자별 설치·시작 메뉴·앱 제거를 지원합니다.
@@ -146,7 +182,7 @@ Setup asset naming: NintendoMusicStudio-<version>-Windows-x64-Setup.exe. Publish
 This build is unsigned. It does not upload releases or alter drivers/system Windows features.
 
 
-1.6.4b의 디코더들은 개별 회사별 DLL 대신 NMSPlayback.dll 하나에 묶여 있습니다. SDL2.dll은 오디오 출력을 담당합니다. 모든 DLL은 EXE 바로 옆에 설치됩니다. Windows 시스템 DLL은 복사하지 않습니다. Setup과 업데이트 확인은 Windows .NET Framework 4.x를 사용합니다.
+1.6.5h의 디코더들은 개별 회사별 DLL 대신 NMSPlayback.dll 하나에 묶여 있습니다. SDL2.dll은 오디오 출력을 담당합니다. 모든 DLL은 EXE 바로 옆에 설치됩니다. Windows 시스템 DLL은 복사하지 않습니다. Setup과 업데이트 확인은 Windows .NET Framework 4.x를 사용합니다.
 
 
-1.6.4b Setup uses the standard NSIS installation wizard: Welcome → License → Installation folder → Install → Finish, with the standard uninstall wizard. It installs the same player/DLLs and keeps the existing update check.
+1.6.5h Setup uses the standard NSIS installation wizard: Welcome → License → Installation folder → Install → Finish, with the standard uninstall wizard. It installs the same player/DLLs and keeps the existing update check.

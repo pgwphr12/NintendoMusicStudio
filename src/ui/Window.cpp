@@ -1,3 +1,4 @@
+#include <tuple>
 #include "Window.hpp"
 #include "app/Updates.hpp"
 #include "ToolLayout.hpp"
@@ -83,16 +84,17 @@ std::wstring wide(const std::string &s) {
     return out;
 }
 // GDI objects are reused on the UI thread and released when the thread exits.
+static const std::wstring DefaultDrawingFace=L"Segoe UI";
 struct DrawingResources {
     std::map<COLORREF, HBRUSH> brushes;
     std::map<std::pair<COLORREF, int>, HPEN> pens;
-    std::map<std::pair<int, bool>, HFONT> fonts;
+    std::map<std::wstring,std::map<std::pair<int,bool>,HFONT>> fonts;
     ~DrawingResources() {
         for (auto &entry : brushes)
             DeleteObject(entry.second);
         for (auto &entry : pens)
             DeleteObject(entry.second);
-        for (auto &entry : fonts)
+        for (auto &family : fonts)for(auto& entry:family.second)
             DeleteObject(entry.second);
     }
     HBRUSH brush(COLORREF color) {
@@ -107,11 +109,11 @@ struct DrawingResources {
             value = CreatePen(PS_SOLID, width, color);
         return value;
     }
-    HFONT font(int size, bool bold) {
-        auto &value = fonts[{size, bold}];
+    HFONT font(int size, bool bold, const std::wstring& face=DefaultDrawingFace) {
+        auto &value = fonts[face][{size,bold}];
         if (!value)
             value = CreateFontW(-size, 0, 0, 0, bold ? FW_SEMIBOLD : FW_NORMAL, FALSE, FALSE, FALSE,
-                                DEFAULT_CHARSET, 0, 0, CLEARTYPE_QUALITY, 0, L"Segoe UI");
+                                DEFAULT_CHARSET, 0, 0, CLEARTYPE_QUALITY, 0, face.c_str());
         return value;
     }
 };
@@ -120,15 +122,15 @@ static void fill(HDC dc, RECT r, COLORREF color) {
     FillRect(dc, &r, drawing.brush(color));
 }
 static void text(HDC dc, const std::wstring &s, int x, int y, int w, int h, int size,
-                 COLORREF color, bool bold = false,bool localize=true) {
-    auto old = SelectObject(dc, drawing.font(size, bold));
+                 COLORREF color, bool bold = false,bool localize=true,const std::wstring& face=DefaultDrawingFace) {
+    auto old = SelectObject(dc, drawing.font(size, bold,face));
     SetTextColor(dc, color);
     SetBkMode(dc, TRANSPARENT);
     RECT r{x, y, x + w, y + h};
     auto caption=localize?translateUi(s):s;
     if(uiEnglish()&&localize&&!caption.empty()){
         SIZE extent{};GetTextExtentPoint32W(dc,caption.c_str(),int(caption.size()),&extent);
-        if(extent.cx>w&&w>0)SelectObject(dc,drawing.font(std::max(8,int(double(size)*w/extent.cx)),bold));
+        if(extent.cx>w&&w>0)SelectObject(dc,drawing.font(std::max(8,int(double(size)*w/extent.cx)),bold,face));
     }
     DrawTextW(dc, caption.c_str(), -1, &r, DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS);
     SelectObject(dc, old);
@@ -185,7 +187,7 @@ void Window::showAbout() {
             auto font = GetStockObject(DEFAULT_GUI_FONT);
             HWND body = CreateWindowExW(
                 WS_EX_CLIENTEDGE, L"EDIT",
-                L"Nintendo Music Studio 1.6.4b\r\n\r\n재생 · 파형/스펙트럼 · 채널 음량/음소거 · 폴더 "
+                L"Nintendo Music Studio 1.6.5\r\n\r\n재생 · 파형/스펙트럼 · 채널 음량/음소거 · 폴더 "
                 L"재생\r\n\r\n"
                 L"NSF/NSFE · SPC · GBS · GSF · 2SF · USF · BCSTM/BCWAV · BRSTM/BNS · ADX · VGM/VGZ\r\n"
                 L"Wii/GameCube: 검증된 BRSTM/BNS/ADX 스트림 파일만. 디스크 이미지/ROM 음악 추출은 미지원\r\n"
@@ -310,13 +312,13 @@ bool Window::open(const std::filesystem::path &p) {
             return false;
         player_.openPrepared(std::move(prepared), format);
         resetSpectrum();
-        waveformTrackers_.clear();corrscopeScales_.clear();if(corrscopeWorker_)corrscopeWorker_->reset();waveformTransitions_.clear();waveformPaintTime_={};waveformTail_.clear();
+        otherWaveforms_.clear();waveformTrackers_.clear();corrscopeScales_.clear();if(corrscopeWorker_)corrscopeWorker_->reset();waveformTransitions_.clear();waveformPaintTime_={};waveformTail_.clear();
         restoreChannels();
         file_ = p;
         virtualMidiLoaded_.clear();virtualMidiPending_.clear();virtualMidiFailed_.clear();virtualMidiError_.clear();
         loadChannelWaveformZooms();
         setUiText(hwnd_,
-                       (L"Nintendo Music Studio · 1.6.4b — " + file_.filename().wstring()).c_str());
+                       (L"Nintendo Music Studio · 1.6.5 — " + file_.filename().wstring()).c_str());
         playlist_ = std::move(playlist);
         // Opening any supported music file, including a dropped stream, starts playback.
         player_.play();
@@ -345,12 +347,12 @@ void Window::selectFolder(size_t index, bool play) {
         return;
     player_.openPrepared(std::move(prepared), identify(readMusicFile(path),path));
     resetSpectrum();
-    waveformTrackers_.clear();corrscopeScales_.clear();if(corrscopeWorker_)corrscopeWorker_->reset();waveformTransitions_.clear();waveformPaintTime_={};waveformTail_.clear();
+    otherWaveforms_.clear();waveformTrackers_.clear();corrscopeScales_.clear();if(corrscopeWorker_)corrscopeWorker_->reset();waveformTransitions_.clear();waveformPaintTime_={};waveformTail_.clear();
     restoreChannels();
     playlist_.current = index;
     file_ = path;
     loadChannelWaveformZooms();
-    setUiText(hwnd_, (L"Nintendo Music Studio · 1.6.4b — " + file_.filename().wstring()).c_str());
+    setUiText(hwnd_, (L"Nintendo Music Studio · 1.6.5 — " + file_.filename().wstring()).c_str());
 
     drag_ = -1;
     message_.clear();
@@ -372,7 +374,7 @@ void Window::nextTrack(int direction, bool automatic) {
         int size = int(player_.tracks().size());
         player_.select((player_.track() + size + direction) % size);
         resetSpectrum();
-        waveformTrackers_.clear();corrscopeScales_.clear();if(corrscopeWorker_)corrscopeWorker_->reset();waveformTransitions_.clear();waveformPaintTime_={};waveformTail_.clear();
+        otherWaveforms_.clear();waveformTrackers_.clear();corrscopeScales_.clear();if(corrscopeWorker_)corrscopeWorker_->reset();waveformTransitions_.clear();waveformPaintTime_={};waveformTail_.clear();
         refreshHiddenChannels();
         loadChannelWaveformZooms();
     }
@@ -426,7 +428,7 @@ void Window::tracksMenu() {
         else{
             player_.select(chosen - 1000);
             resetSpectrum();
-            waveformTrackers_.clear();corrscopeScales_.clear();if(corrscopeWorker_)corrscopeWorker_->reset();waveformTransitions_.clear();waveformPaintTime_={};waveformTail_.clear();
+            otherWaveforms_.clear();waveformTrackers_.clear();corrscopeScales_.clear();if(corrscopeWorker_)corrscopeWorker_->reset();waveformTransitions_.clear();waveformPaintTime_={};waveformTail_.clear();
             refreshHiddenChannels();
         }
     }
@@ -586,7 +588,7 @@ void Window::paint(HDC dc, int width, int height) {
     segments_.clear();
     overlayText_.clear();recordingLabelOverflow_=0;
     segments_.reserve(8 * 1576 * 2);
-    fill(dc, {0, 0, width, height}, RGB(6, 9, 14));
+    fill(dc, {0, 0, width, height}, recording_?COLORREF(recordingStyle_.background>=0?recordingStyle_.background:RGB(0,0,0)):RGB(6, 9, 14));
     scale_ = std::min(width / 1920., height / 1080.);
     offsetX_ = int((width - 1920 * scale_) / 2);
     offsetY_ = int((height - 1080 * scale_) / 2);
@@ -594,7 +596,7 @@ void Window::paint(HDC dc, int width, int height) {
     SetGraphicsMode(dc, GM_ADVANCED);
     XFORM xf{FLOAT(scale_), 0, 0, FLOAT(scale_), FLOAT(offsetX_), FLOAT(offsetY_)};
     SetWorldTransform(dc, &xf);
-    fill(dc, {0, 0, 1920, 1080}, RGB(12, 16, 24));
+    fill(dc, {0, 0, 1920, 1080}, recording_?COLORREF(recordingStyle_.background>=0?recordingStyle_.background:RGB(0,0,0)):RGB(12, 16, 24));
     if (changing_) {
         if(!recording_)text(dc, L"불러오는 중…", 42, 22, 1810, 62, 46,
              RGB(235, 240, 249));
@@ -707,7 +709,7 @@ void Window::paint(HDC dc, int width, int height) {
         corrLines=corrscopeWorker_->result();
         corrscopeWorker_->submit(waves,widths,waveMask,std::chrono::duration<double>(waveNow.time_since_epoch()).count());
     }
-    waveformTrackers_.resize(waves.size());corrscopeScales_.resize(waves.size());
+    otherWaveforms_.resize(waves.size());waveformTrackers_.resize(waves.size());corrscopeScales_.resize(waves.size());
     waveformTransitions_.resize(waves.size());
     auto states = player_.states();
     const COLORREF colors[] = {RGB(247, 205, 87),  RGB(126, 222, 190), RGB(137, 180, 249),
@@ -724,20 +726,32 @@ void Window::paint(HDC dc, int width, int height) {
         size_t c = visible[i];
         if (c >= waves.size() || c >= states.size() || c >= channels.size())
             continue;
-        auto cell = channelCell(i, count, recording_);
+        auto cell = recording_ ? recordingStyle_.cell(i,count) : channelCell(i, count, false);
         int y = cell.y, lane = cell.height;
-        fill(dc, {cell.x, y, cell.x + cell.width, y + lane - 8},
-             i % 2 ? RGB(16, 22, 32) : RGB(18, 24, 35));
-        COLORREF color = states[c].mute ? RGB(96, 103, 119) : colors[c % 8];
-        if(recording_){
-            const auto label=channelLabel(channels[c].name,true);
-            const int w=cell.width-44,h=std::min(30,lane-12);
-            int size=cell.compact?13:std::min(cell.split?20:24,lane/4);
-            for(;size>1;--size){auto font=SelectObject(dc,drawing.font(size,true));SIZE extent{};GetTextExtentPoint32W(dc,label.c_str(),int(label.size()),&extent);SelectObject(dc,font);if(extent.cx<=w&&extent.cy<=h)break;}
-            auto font=SelectObject(dc,drawing.font(size,true));SIZE extent{};GetTextExtentPoint32W(dc,label.c_str(),int(label.size()),&extent);SelectObject(dc,font);
+        const int gap=recording_?std::min(recordingStyle_.gapY,std::max(0,lane-4)):8;
+        if(!recording_||recordingStyle_.laneStyle!=2)
+            fill(dc, {cell.x, y, cell.x + cell.width, y + lane - gap},
+                 recording_&&recordingStyle_.laneStyle==1?COLORREF(recordingStyle_.laneBackground>=0?recordingStyle_.laneBackground:RGB(18,24,35)):(i % 2 ? RGB(16,22,32):RGB(18,24,35)));
+        static const RecordingStyle::Channel emptyRecordingChannel;
+        const auto& styleChannel=recording_?recordingStyle_.channel(recordingChannelKey(c)):emptyRecordingChannel;
+        COLORREF color = states[c].mute ? RGB(96, 103, 119) : recording_?COLORREF(styleChannel.wave>=0?styleChannel.wave:RGB(255,255,255)):colors[c % 8];
+        if(recording_&&recordingStyle_.showNames){
+            const auto label=styleChannel.name.empty()?channelLabel(channels[c].name,true):styleChannel.name;
+            const int w=std::max(1,cell.width-44),h=std::max(1,std::min(std::max(30,recordingStyle_.fontSize+8),lane-4));
+            int size=recordingStyle_.fontSize?recordingStyle_.fontSize:cell.compact?13:std::min(cell.split?20:24,lane/4);const bool bold=recordingStyle_.bold;
+            SIZE extent{};
+            for(;size>1;--size){auto font=SelectObject(dc,drawing.font(size,bold,recordingStyle_.face));GetTextExtentPoint32W(dc,label.c_str(),int(label.size()),&extent);SelectObject(dc,font);if(extent.cx<=w&&extent.cy<=h)break;}
             if(extent.cx>w||extent.cy>h)++recordingLabelOverflow_;
-            // Names only, drawn above the waveform with the existing outline.
-            overlayText_.push_back({label,cell.labelX(),y+2,w,h,size,color,true});
+            int position=recordingStyle_.labelPosition;
+            int lx=cell.labelX();if(position%3==1)lx=cell.x+(cell.width-int(extent.cx))/2;else if(position%3==2)lx=cell.x+cell.width-int(extent.cx)-22;
+            int ly=position<3?y+2:y+lane-gap-h;
+            lx=std::clamp(lx+recordingStyle_.labelX,cell.x,std::max(cell.x,cell.x+cell.width-w));
+            // For centered/right text use a tight box; never ellipsize it because
+            // the fitted font already measured the complete user label.
+            int box=std::max(1,std::min(cell.width,int(extent.cx)+4));
+            lx=std::clamp((position%3==0?cell.labelX():position%3==1?cell.x+(cell.width-box)/2:cell.x+cell.width-box-22)+recordingStyle_.labelX,cell.x,std::max(cell.x,cell.x+cell.width-box));
+            ly=std::clamp(ly+recordingStyle_.labelY,y,std::max(y,y+lane-gap-h));
+            overlayText_.push_back({label,lx,ly,box,h,size,styleChannel.label>=0?COLORREF(styleChannel.label):color,bold});
         }
         if(!recording_){
         button(dc,L"내보내기",910,22,155,false,player_.loaded());
@@ -781,8 +795,13 @@ void Window::paint(HDC dc, int width, int height) {
             volumeButton(dc, L"+", cell.plusX(), cell.volumeY(), cell.buttonSize());
         }
         } // Normal-view labels and controls. Recording is visualization only.
-        int x0 = cell.waveLeft(recording_), x1 = cell.waveRight(recording_), center = y + (lane - 8) / 2;
-        float amp = (lane - 22) * .44f;
+        int x0 = recording_?cell.x:cell.waveLeft(false), x1 = recording_?cell.x+cell.width:cell.waveRight(false), center = y + (lane - 8) / 2;
+        if(recording_&&recordingStyle_.edgeToEdge){
+            // Only the outside columns extend to the canvas; interior column gaps remain.
+            if(cell.x==recordingStyle_.cell(0,count).x)x0=0;
+            if(cell.x==recordingStyle_.cell(count-1,count).x)x1=1920;
+        }
+        float amp = (recording_?std::max(2,lane-22):lane-22) * .44f;
         if(!recording_){
         line(dc, x0, center, x1, center, RGB(44, 56, 73));
         for (int x = x0; x < x1; x += int((x1 - x0) / 8))
@@ -790,8 +809,8 @@ void Window::paint(HDC dc, int width, int height) {
         }
         EnvelopeScale scale;
         const size_t channelWindowSamples = size_t(waveformSamplesForChannel(c));
-        auto offset = legacyWaveformMotion_||corrscopeWaveform_ ? -1. : waveformTrackers_[c].locate(waves[c], channelWindowSamples);
-        auto env = legacyWaveformMotion_ ? legacyEnvelope(waves[c], size_t(x1-x0), channelWindowSamples) : envelope(waves[c], size_t(x1 - x0), channelWindowSamples, &scale, offset);
+        auto offset = otherWaveform_||legacyWaveformMotion_||corrscopeWaveform_ ? -1. : waveformTrackers_[c].locate(waves[c], channelWindowSamples);
+        auto env = otherWaveform_ ? otherWaveforms_[c].render(waves[c],size_t(x1-x0),channelWindowSamples,waveElapsed) : legacyWaveformMotion_ ? legacyEnvelope(waves[c], size_t(x1-x0), channelWindowSamples) : envelope(waves[c], size_t(x1 - x0), channelWindowSamples, &scale, offset);
         if(corrscopeWaveform_){
             std::vector<float> samples;if(c<corrLines.size()){samples.reserve(corrLines[c].size());for(auto point:corrLines[c])samples.push_back(point.center);}
             env=envelope(samples,size_t(x1-x0),samples.size());
@@ -805,10 +824,11 @@ void Window::paint(HDC dc, int width, int height) {
         float corrPeak=amplitude+std::abs(scale.center);
         if(corrscopeWaveform_){mean=0;for(const auto &point:env)corrPeak=std::max(corrPeak,std::max(std::abs(point.minimum),std::abs(point.maximum)));}
         float gain = corrscopeWaveform_?corrscopeScales_[c].update(amplitude,corrPeak,waveElapsed):amplitude > .0001f ? std::min(64.f, .65f / amplitude) : 1;
+        if(otherWaveform_){mean=0;gain=1;}
         for(auto&p:env){p.minimum=(p.minimum-mean)*gain;p.maximum=(p.maximum-mean)*gain;p.center=(p.center-mean)*gain;}
         // Corrscope displays the original result directly; no standard-mode
         // temporal morphing. Both are painted by the monitor refresh pacer.
-        if(!legacyWaveformMotion_&&!corrscopeWaveform_)waveformTransitions_[c].apply(env,waveElapsed,player_.playing()||waveformTail_.active());
+        if(!otherWaveform_&&!legacyWaveformMotion_&&!corrscopeWaveform_)waveformTransitions_[c].apply(env,waveElapsed,player_.playing()||waveformTail_.active());
         int previous = center;
         for (size_t x = 0; x < env.size(); x++) {
             auto point = env[x];
@@ -1111,6 +1131,7 @@ void Window::savePreferences() {
     v.erase("infinitePlayback");
     v["windowSamples"] = windowSamples_;
     v["waveformZoomStep"] = waveformZoomStep_;
+    v["otherWaveform"] = otherWaveform_;
     v["legacyWaveformMotion"] = legacyWaveformMotion_;
     v["corrscopeWaveform"] = corrscopeWaveform_;
     v["waveformModeRevision"] = 164;
@@ -1169,7 +1190,7 @@ void Window::renderFrame(HDC dc, int width, int height) {
                 line(dc, int(segment.from.x * scale_) + offsetX_,
                      int(segment.from.y * scale_) + offsetY_, int(segment.to.x * scale_) + offsetX_,
                      int(segment.to.y * scale_) + offsetY_, segment.color,
-                     std::max(1, int(2 * scale_)));
+                     std::max(1, int((recording_?recordingStyle_.lineWidth:2) * scale_)));
             drawOverlayText(dc);
             return;
         }
@@ -1198,8 +1219,8 @@ void Window::drawOverlayText(HDC dc){
         XFORM xf{FLOAT(scale_),0,0,FLOAT(scale_),FLOAT(offsetX_),FLOAT(offsetY_)};SetWorldTransform(target,&xf);
         for(const auto&v:overlayText_){
             for(auto offset:{POINT{-1,0},POINT{1,0},POINT{0,-1},POINT{0,1}})
-                text(target,v.value,v.x+offset.x,v.y+offset.y,v.w,v.h,v.size,RGB(6,9,14),v.bold);
-            text(target,v.value,v.x,v.y,v.w,v.h,v.size,v.color,v.bold);
+                text(target,v.value,v.x+offset.x,v.y+offset.y,v.w,v.h,v.size,RGB(6,9,14),v.bold,false,recordingStyle_.face);
+            text(target,v.value,v.x,v.y,v.w,v.h,v.size,v.color,v.bold,false,recordingStyle_.face);
         }
         RestoreDC(target,saved);
     };
@@ -1209,6 +1230,7 @@ void Window::drawOverlayText(HDC dc){
     // composite over the NEW waveform each frame, never an opaque label box.
     size_t key=size_t(bufferWidth_)*1315423911u+bufferHeight_;
     auto mix=[&](size_t v){key^=v+size_t(0x9e3779b9)+(key<<6)+(key>>2);};
+    mix(std::hash<std::wstring>{}(recordingStyle_.face));
     mix(size_t(offsetX_));mix(size_t(offsetY_));mix(std::hash<double>{}(scale_));
     for(const auto&v:overlayText_){mix(std::hash<std::wstring>{}(v.value));for(int n:{v.x,v.y,v.w,v.h,v.size,int(v.color),int(v.bold)})mix(size_t(n));}
     if(key!=labelCacheKey_||labelPixels_.empty()){
@@ -1232,7 +1254,7 @@ void Window::drawOverlayText(HDC dc){
 }
 void Window::drawWaves() {
     // Rasterize the actual min/max envelope directly: no per-segment kernel/GDI calls.
-    const int thickness = std::max(1, int(std::round(2 * scale_)));
+    const int thickness = std::max(1, int(std::round((recording_?recordingStyle_.lineWidth:2) * scale_)));
     for (const auto &segment : segments_) {
         int x = int(segment.from.x * scale_) + offsetX_;
         int y = int(segment.from.y * scale_) + offsetY_;
@@ -1400,7 +1422,7 @@ LRESULT Window::event(UINT m, WPARAM a, LPARAM b) {
             case 45:return windowSamples_;
             case 46:return selectedWaveZoomChannel_;
             case 47:return b>=0&&size_t(b)<channelWaveformZoomSteps_.size()?waveformZoomStepForChannel(size_t(b)):-1;
-            case 49:return corrscopeWaveform_?2:legacyWaveformMotion_?1:0;
+            case 49:return otherWaveform_?3:corrscopeWaveform_?2:legacyWaveformMotion_?1:0;
             case 50:return uiEnglish()?1:0;
             case 52:return LRESULT(player_.masterLimit()*100);
             case 53:return LRESULT(player_.channelLimit()*100);
@@ -1647,6 +1669,7 @@ int Window::run(HINSTANCE instance, const std::filesystem::path &initial,
                            GetEnvironmentVariableW(L"NGMV_SETTINGS_TEST_FILE", nullptr, 0) > 0);
     if (preferencesEnabled_) {
         preferences_.load(desktop::Settings::path());
+        recordingStyle_.load(RecordingStyle::path(desktop::Settings::path()));
         setUiLanguage(preferences_.get("uiLanguage",1,0,1)!=0);
         player_.showAllChannels(preferences_.get("showAllChannels",0,0,1)!=0);
         player_.equalizerEnabled(preferences_.get("eqEnabled",0,0,1)!=0);
@@ -1672,6 +1695,8 @@ int Window::run(HINSTANCE instance, const std::filesystem::path &initial,
         autoplay_ = preferences_.get("autoplay", 1, 0, 1) != 0;
         legacyWaveformMotion_ = preferences_.get("legacyWaveformMotion", 0, 0, 1) != 0;
         corrscopeWaveform_ = preferences_.get("waveformModeRevision",0,0,9999)<164?!legacyWaveformMotion_:preferences_.get("corrscopeWaveform",1,0,1)!=0;
+        otherWaveform_=preferences_.get("otherWaveform",0,0,1)!=0;
+        if(otherWaveform_){legacyWaveformMotion_=false;corrscopeWaveform_=false;}
         if(corrscopeWaveform_)legacyWaveformMotion_=false;
         preferences_.values.erase("infinitePlayback");
         recording_ = recording || preferences_.get("recording", 0, 0, 1) != 0;
@@ -1715,7 +1740,7 @@ int Window::run(HINSTANCE instance, const std::filesystem::path &initial,
     RegisterClassW(&wc);
     RECT r{0, 0, width, height};
     AdjustWindowRect(&r, WS_OVERLAPPEDWINDOW, FALSE);
-    hwnd_ = CreateWindowW(wc.lpszClassName, L"Nintendo Music Studio · 1.6.4b", WS_OVERLAPPEDWINDOW,
+    hwnd_ = CreateWindowW(wc.lpszClassName, L"Nintendo Music Studio · 1.6.5", WS_OVERLAPPEDWINDOW,
                           screenshot.empty() ? CW_USEDEFAULT : -20000,
                           screenshot.empty() ? CW_USEDEFAULT : -20000, r.right - r.left,
                           r.bottom - r.top, nullptr, nullptr, instance, this);
@@ -1789,6 +1814,7 @@ int Window::run(HINSTANCE instance, const std::filesystem::path &initial,
             if(msg.message==WM_KEYDOWN&&msg.wParam==VK_F9){PostMessageW(hwnd_,WM_KEYDOWN,VK_F9,0);continue;}
             if(IsDialogMessageW(hiddenChannelsWindow_,&msg))continue;
         }
+        if(recordingEditor_&&(msg.hwnd==recordingEditor_||IsChild(recordingEditor_,msg.hwnd))&&IsDialogMessageW(recordingEditor_,&msg))continue;
         if(equalizerWindow_&&(msg.hwnd==equalizerWindow_||IsChild(equalizerWindow_,msg.hwnd))&&IsDialogMessageW(equalizerWindow_,&msg))continue;
         if (aboutWindow_ && (msg.hwnd == aboutWindow_ || IsChild(aboutWindow_, msg.hwnd))) {
             if (msg.message == WM_KEYDOWN && msg.wParam == VK_F1) {

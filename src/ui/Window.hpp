@@ -4,6 +4,7 @@
 #include "player/Player.hpp"
 #include "DisplayPacer.hpp"
 #include "ChannelLayout.hpp"
+#include "RecordingStyle.hpp"
 #include "visualizer/SpectrumCurve.hpp"
 #include "visualizer/Envelope.hpp"
 #include "visualizer/Corrscope.hpp"
@@ -30,6 +31,16 @@ class Window {
     void hideChannelAt(int,int);
     size_t hiddenChannelCount() const;
     HWND remoteWindow_ = nullptr, equalizerWindow_ = nullptr;
+    HWND recordingEditor_ = nullptr;
+    RecordingStyle recordingStyle_,recordingDraft_;
+    int recordingSelection_ = -1;
+    std::vector<std::string> recordingEditorKeys_;
+    std::vector<std::string> recordingChannelKeys_;
+    const std::string& recordingChannelKey(size_t) const;
+    void showRecordingEditor();
+    void updateRecordingEditor(bool force=false);
+    void applyRecordingEditor();
+    void localizeRecordingEditor();
     HWND exportWindow_ = nullptr;
     std::thread exportThread_;
     std::atomic<bool> exportCancel_{false}, exportRunning_{false};
@@ -105,6 +116,8 @@ class Window {
     void loadVisualPreferences();
     void toggleSpectrum();
     bool autoplay_ = true;
+    bool otherWaveform_ = false;
+    std::vector<OtherWaveform> otherWaveforms_;
     bool legacyWaveformMotion_ = false;
     bool corrscopeWaveform_ = true;
     std::unique_ptr<CorrscopeWorker> corrscopeWorker_;

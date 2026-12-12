@@ -11,7 +11,7 @@ crt=Path('C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Redist/MSVC
 # Microsoft's app-local VC143 redistributable runtime, separate from the game decoders.
 for name in ['msvcp140.dll','msvcp140_1.dll','msvcp140_2.dll','msvcp140_atomic_wait.dll','msvcp140_codecvt_ids.dll','vcruntime140.dll','vcruntime140_1.dll','vcruntime140_threads.dll','concrt140.dll']:
  shutil.copy2(crt/name,runtime/name)
-for name in ['README.md','README.en.md','LICENSE','THIRD_PARTY_NOTICES.md','SOURCE.md','RELEASE.json','CHANGELOG.md','RELEASE-NOTES-1.6.4b.md','LICENSE-REVIEW.md','LICENSE-INVENTORY.json']:
+for name in ['README.md','README.en.md','LICENSE','THIRD_PARTY_NOTICES.md','SOURCE.md','RELEASE.json','CHANGELOG.md','RELEASE-NOTES-1.6.5.md','LICENSE-REVIEW.md','LICENSE-INVENTORY.json']:
  shutil.copy2(src/name,runtime/name)
 shutil.copytree(src/'licenses',runtime/'licenses',dirs_exist_ok=True)
 manifest={p.relative_to(runtime).as_posix():sha(p.read_bytes()) for p in sorted(runtime.rglob('*')) if p.is_file() and p.name != "NMSMaintenance.exe"}
@@ -21,7 +21,7 @@ maintenance=gen/'maintenance-manifest.json';maintenance.write_text(json.dumps(ma
 subprocess.run(common+['/resource:'+str(maintenance)+',manifest','/out:'+str(runtime/'NMSMaintenance.exe'),str(src/'tools/windows/Setup.cs'),str(src/'tools/windows/FileTypes.cs')],check=True)
 manifest['NMSMaintenance.exe']=sha((runtime/'NMSMaintenance.exe').read_bytes())
 full=gen/'manifest.json';full.write_text(json.dumps(manifest),encoding='utf-8')
-setup=out/'NintendoMusicStudio-1.6.4b-Windows-x64-Setup.exe'
+setup=out/'NintendoMusicStudio-1.6.5-Windows-x64-Setup.exe'
 nsis=Path(sys.argv[3]).resolve() if len(sys.argv)>3 else src.parents[1]/'nsis-tools/nsis-3.11/makensis.exe'
 subprocess.run([str(nsis),'/V2','/DOUTPUT='+str(setup),'/DRUNTIME='+str(runtime),'/DAPPICON='+str(src/'src/app/resources/viewer.ico'),'/DLICENSEFILE='+str(src/'LICENSE'),str(src/'tools/windows/Installer.nsi')],check=True)
 (out/'payload-manifest.json').write_text(json.dumps(manifest,indent=2),encoding='utf-8')

@@ -124,4 +124,68 @@ double WaveformTracker::locate(const std::vector<float>& s, size_t window) {
     }
     lastInput_=s;lastAt_=bestAt;return bestAt;
 }
+std::vector<EnvelopePoint> OtherWaveform::render(const std::vector<float>& s,size_t columns,size_t window,double elapsed){
+    if(s.empty()||!columns||!window)return std::vector<EnvelopePoint>(columns);
+    window=std::min(window,s.size());
+    const size_t newest=s.size()-window,half=window/2,freedom=std::max(size_t(1),window/32),center=newest+half-std::min(half,freedom);
+    double fallback=double(newest);
+    const size_t lo=std::max(half,center>half?center-half:0);
+    auto sourceSample=[&](double at){at=std::clamp(at,0.,double(s.size()-1));size_t a=size_t(at),b=std::min(a+1,s.size()-1);return s[a]+float(at-a)*(s[b]-s[a]);};
+    float signalPeak=0;for(float v:s)signalPeak=std::max(signalPeak,std::abs(v));
+    if(triggerWindow_!=window||signalPeak<.0001f){triggerReady_=false;triggerWindow_=window;}
+    // Identify a rising-edge branch locally. Unlike Standard, candidate anchors
+    // are always central rising zero crossings, and displayed lines are never
+    // compared/morphed. The profile only avoids swapping harmonic crossings.
+    auto profile=[&](double crossing){
+        std::array<float,32> values{};double norm=0;
+        const double span=std::min(512.,double(window)/2.);
+        for(size_t k=0;k<values.size();++k){double q=(double(k)+.23*std::sin(double(k)*2.3999632297))/31.;values[k]=sourceSample(crossing+(q-.5)*span);norm+=double(values[k])*values[k];}
+        const float gain=norm>1e-15?float(1./std::sqrt(norm)):0;
+        for(float&v:values)v*=gain;return values;
+    };
+    double chosen=double(newest),first=double(newest),best=-2;bool found=false;
+    std::array<float,32> chosenProfile{};
+    for(size_t i=center;i>lo;--i)if(s[i-1]<=0&&s[i]>0){
+        const size_t reach=std::max(size_t(2),window/16);
+        float negative=0,positive=0;
+        for(size_t j=i>reach?i-reach:0;j<i;++j)negative=std::min(negative,s[j]);
+        for(size_t j=i;j<std::min(s.size(),i+reach);++j)positive=std::max(positive,s[j]);
+        if(negative> -signalPeak*.03f||positive<signalPeak*.03f)continue;
+        const double crossing=double(i-1)+double(-s[i-1])/double(s[i]-s[i-1]);
+        const double at=std::clamp(crossing-double(half)+double(freedom),0.,double(newest));
+        auto signature=profile(crossing);
+        if(!found){first=at;chosenProfile=signature;found=true;}
+        double score=0;for(size_t k=0;k<signature.size();++k)score+=double(signature[k])*triggerReference_[k];
+        if(!triggerReady_){chosen=at;chosenProfile=signature;break;}
+        if(score>best){best=score;chosen=at;chosenProfile=signature;}
+        if(score>=.985)break;
+    }
+    if(found){
+        if(!triggerReady_||best<.85){chosen=first;chosenProfile=profile(chosen+double(half)-double(freedom));triggerReference_=chosenProfile;triggerReady_=true;}
+        fallback=chosen;
+    }
+    // Preserve legacy pixel buckets. Fractional viewport translation is the only
+    // horizontal interpolation: do not blend past/current lines or use the
+    // standard waveform's reference matcher/integrated envelope renderer.
+    auto sample=[&](double at){at=std::clamp(at,0.,double(s.size()-1));size_t a=size_t(at),b=std::min(a+1,s.size()-1);return s[a]+float(at-a)*(s[b]-s[a]);};
+    std::vector<EnvelopePoint> result(columns);
+    for(size_t x=0;x<columns;++x){
+        if(window<columns){float v=sample(fallback+double(x)*(window-1)/std::max(size_t(1),columns-1));result[x]={v,v,v};continue;}
+        const size_t a=x*window/columns,b=std::min(window,std::max(a+1,(x+1)*window/columns));
+        float mn=sample(fallback+a),mx=mn,sum=0;
+        for(size_t i=a;i<b;++i){float v=sample(fallback+i);mn=std::min(mn,v);mx=std::max(mx,v);sum+=v;}
+        result[x]={mn,mx,sum/float(b-a)};
+    }
+    float mean=0,peak=0;for(float v:s){mean+=v;peak=std::max(peak,std::abs(v));}mean/=float(s.size());
+    if(peak<.0001f){initialized_=false;peak_=mean_=0;return result;}
+    const double dt=std::clamp(elapsed,0.,.1);
+    if(!initialized_){mean_=mean;peak_=peak;initialized_=true;}
+    else{
+        mean_+=float(-std::expm1(-dt/.08))*(mean-mean_);
+        peak_+=float(-std::expm1(-dt/(peak>peak_?.025:.18)))*(peak-peak_);
+    }
+    const float gain=std::min(64.f,.65f/std::max(.0001f,peak_));
+    for(auto& p:result){p.minimum=(p.minimum-mean_)*gain;p.maximum=(p.maximum-mean_)*gain;p.center=(p.center-mean_)*gain;}
+    return result;
+}
 } // namespace ngmv

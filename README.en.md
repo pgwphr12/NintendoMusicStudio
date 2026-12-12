@@ -1,6 +1,39 @@
-## Nintendo Music Studio 1.6.4b
+# Nintendo Music Studio 1.6.5
 
-The final Setup page provides independent, default-checked launch and desktop shortcut options. After the installation directory page, choose whether to register file types and select individual extensions. Only the selected types are registered as Windows Default apps candidates, without changing existing defaults. Select Nintendo Music Studio in Windows Settings when desired. Existing 1.6.4b users must run this improved same-version Setup manually.
+Fit waveforms to screen edges is now enabled by default in recording customization. Outer-column waves reach both canvas edges even with previously saved horizontal margins; label positions and interior column gaps remain unchanged. Disable it to honor the lane margins. Verified both endpoint pixels with saved margin32 at1920x1080 and2560x1440. Version1.6.5 remains unchanged.
+
+
+Recording waveforms default to white, preserving explicit channel colors and muted gray. Wave drawing reaches both lane edges. New horizontal outer margins default to0; previously saved margins remain user-controlled. Set margin X to0 for screen edges. Clear a channel's custom wave color to restore white. Normal view and audio remain unchanged. Version1.6.5.
+
+
+Recording view now defaults to a plain black background with only waveforms and channel labels. Overall background and lane background are separate. Choose alternating, solid (custom color), or hidden lanes in Recording customization. Existing custom overall colors are preserved; clear the overall color or enter #000000 to restore black. Normal view and audio are unchanged. Version remains1.6.5.
+
+
+Color-picker correction: recording-view color dialogs are explicitly placed above the editor and inside the monitor work area. Native dialog failures display an error. Tab navigation is enabled. Real native color acceptance/cancellation was tested for all three fields in windowed/fullscreen dummy-audio tests; the originally reported invisible-dialog symptom was not reproduced locally. Version remains1.6.5.
+
+
+- Recording-view customization: per-channel waveform color, display name and label color; font, size, weight, line width and background color.
+- Adjustable recording-view columns, margins, gaps, label placement and offsets; optional labels and reset controls.
+- Open Remote (F12) → Recording customization → Apply, then Recording view (F9). Normal view and audio remain unchanged.
+- Empty names/colors restore original names/default colors. Font size0 means automatic fitting. Preferences persist in a separate `.recording` file beside the existing settings file.
+- Other waveform keeps angular legacy-style drawing and a central rising-edge trigger, with fractional positioning and consistent crossing selection to reduce jitter. It does not morph consecutive shapes. Legacy, Corrscope and Standard remain available.
+- Reduced harmonic crossing switches in Joyful Start.vgm; natural transients and noise still vary.
+- Corrscope holds its calibrated gain through quieter passages instead of repeatedly enlarging the same note; larger signals can reduce gain to prevent clipping.
+
+Validation includes recording-only pixel isolation, Unicode/settings roundtrip, restart/reset, live KO/EN switching, layout, rendered colors/background, playback-state preservation, angular edges, central alignment, refresh timing and Corrscope gain tests. UI checks use hidden windows and dummy audio. Physical-monitor smoothness and all-song behavior have not been verified.
+
+---
+
+
+
+# 1.6.5h waveform update
+
+Remote adds a separate Other waveform mode; Legacy, Corrscope and Standard remain available. Other retains a legacy-centered view with fractional sample matching and eased display gain. Audio is unchanged. Corrscope calibrates at the first real signal and holds its scale through quiet passages/silence, avoiding first-note oversizing and repeated automatic gain pumping. A newly larger signal may lower the scale for clipping protection. Existing mode preferences remain unchanged. See RELEASE-NOTES-1.6.5h.md.
+
+
+## Nintendo Music Studio 1.6.5h
+
+The final Setup page provides independent, default-checked launch and desktop shortcut options. After the installation directory page, choose whether to register file types and select individual extensions. Only the selected types are registered as Windows Default apps candidates, without changing existing defaults. Select Nintendo Music Studio in Windows Settings when desired. Existing 1.6.5h users must run this improved same-version Setup manually.
 
 GBS CPU timing now uses the implemented instructions’ actual machine-cycle durations instead of a fixed4cycles per opcode, correcting CPU-timed PCM voice playback. Game Boy high-frequency wave playback also uses the actual active wave-table average, fixing attenuation of NR32 PCM speech such as Pikachu voices. The legacy option is shortened to “Legacy waveform”; behavior is unchanged. See RELEASE-NOTES-1.6.4.md.
 
@@ -97,7 +130,7 @@ Direct ROM playback is limited to13verified GBA profiles and49SMB1-family NES NR
 See LICENSE, THIRD_PARTY_NOTICES.md, SOURCE.md, VALIDATION.md and RELEASE-NOTES-1.6.2.md. **NintendoMusicStudio-1.6.2-Source.zip** contains complete corresponding source, marked modifications, notices and relinking/build instructions. No game music/ROM/BIOS/user banks/settings are shipped. Unsigned executable. Earlier documentation is retained under docs/PRE-RELEASE-162-README.en.md. Future test labels use **1.6.3-1 beta**.
 
 
-# Nintendo Music Studio 1.6.4b
+# Nintendo Music Studio 1.6.5h
 
 - 재생·디코더 코드를 NMSPlayback.dll로 분리하고 오디오 출력은 SDL2.dll로 분리했습니다. EXE와 모든 DLL은 같은 설치 폴더에 있습니다.
 - Windows x64 Setup 설치본을 제공합니다. 사용자별 설치·시작 메뉴·앱 제거를 지원합니다.
@@ -117,7 +150,7 @@ Setup asset naming: NintendoMusicStudio-<version>-Windows-x64-Setup.exe. Publish
 This build is unsigned. It does not upload releases or alter drivers/system Windows features.
 
 
-In 1.6.4b, the bundled decoder implementations are grouped into NMSPlayback.dll, rather than a separate DLL per vendor. SDL2.dll handles audio output. All DLLs are placed directly beside the player executable. Setup and update checks require Windows .NET Framework 4.x.
+In 1.6.5h, the bundled decoder implementations are grouped into NMSPlayback.dll, rather than a separate DLL per vendor. SDL2.dll handles audio output. All DLLs are placed directly beside the player executable. Setup and update checks require Windows .NET Framework 4.x.
 
 
-1.6.4b Setup uses the standard NSIS installation wizard: Welcome → License → Installation folder → Install → Finish, with the standard uninstall wizard. It installs the same player/DLLs and keeps the existing update check.
+1.6.5h Setup uses the standard NSIS installation wizard: Welcome → License → Installation folder → Install → Finish, with the standard uninstall wizard. It installs the same player/DLLs and keeps the existing update check.

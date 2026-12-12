@@ -10,13 +10,14 @@ size_t Window::hiddenChannelCount() const {
     return size_t(std::count(hiddenChannels_.begin(),hiddenChannels_.end(),true));
 }
 void Window::refreshHiddenChannels(){
-    hiddenChannelKeys_.clear();hiddenChannels_.clear();
+    hiddenChannelKeys_.clear();hiddenChannels_.clear();recordingChannelKeys_.clear();
     const auto& channels=player_.channels();
     const auto system=player_.tracks().empty()?std::string():player_.tracks()[0].system;
     std::map<std::string,size_t> occurrence;
     for(const auto& channel:channels){
         // Duplicate labels stay independently addressable without storing paths.
         auto n=occurrence[channel.name]++;
+        recordingChannelKeys_.push_back(desktop::Settings::channelKey(system,channel.name)+"."+std::to_string(n));
         auto key=desktop::Settings::channelKey(system,channel.name)+".hidden."+std::to_string(n);
         hiddenChannelKeys_.push_back(key);
         hiddenChannels_.push_back(preferencesEnabled_&&preferences_.get(key,0,0,1)!=0);

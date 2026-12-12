@@ -87,6 +87,50 @@ const Pair words[]={
 {L"모든 채널 표시",L"Show all channels"},
 {L"개별 해제",L"Use shared value"},
 {L"구 파형 움직임",L"Legacy waveform"},
+{L"아래 오른쪽",L"Bottom right"},
+{L"아래 가운데",L"Bottom center"},
+{L"아래 왼쪽",L"Bottom left"},
+{L"위 오른쪽",L"Top right"},
+{L"위 가운데",L"Top center"},
+{L"위 왼쪽",L"Top left"},
+{L"적용",L"Apply"},
+{L"전체 초기화",L"Reset all"},
+{L"선택 채널 초기화",L"Reset selected channel"},
+{L"채널 이름 표시",L"Show channel names"},
+{L"이름 색상을 비우면 파형 색상을 따릅니다.",L"Blank label color follows the wave color."},
+{L"이름 색상",L"Label color"},
+{L"파형 색상",L"Wave color"},
+{L"표시 이름",L"Display name"},
+{L"채널",L"Channel"},
+{L"이름 이동 X / Y",L"Label offset X / Y"},
+{L"이름 위치",L"Label position"},
+{L"간격 X / Y",L"Gaps X / Y"},
+{L"여백 X / Y",L"Margins X / Y"},
+{L"4열",L"4 columns"},
+{L"3열",L"3 columns"},
+{L"2열",L"2 columns"},
+{L"1열",L"1 column"},
+{L"자동",L"Auto"},
+{L"채널 열 배치",L"Channel columns"},
+{L"굵게",L"Bold"},
+{L"크기 (0=자동)",L"Size (0=auto)"},
+{L"글꼴 선택…",L"Choose font…"},
+{L"글꼴",L"Font family"},
+{L"선 굵기 (1–8)",L"Line width (1–8)"},
+{L"색상 선택",L"Choose color"},
+{L"파형 좌우 끝 맞춤",L"Fit waveforms to screen edges"},
+{L"전체 배경색",L"Overall background"},
+{L"파형 칸 스타일",L"Lane background"},
+{L"칸 색상 (단색)",L"Lane color (solid)"},
+{L"기존 교차 색상",L"Alternating colors"},
+{L"단색",L"Solid"},
+{L"파형 칸 숨기기",L"Hide waveform lanes"},
+{L"배경색",L"Background"},
+{L"녹화뷰에서만 적용됩니다. 색상은 #RRGGBB, 빈칸은 기본값입니다.",L"Recording view only. Colors: #RRGGBB; blank uses the default."},
+{L"녹화뷰 꾸미기",L"Recording customization"},
+{L"녹화뷰 꾸미기…",L"Customize recording…"},
+{L"이름·색상은 시스템/원래 채널별로 저장됩니다.\n일반 화면과 소리에는 영향을 주지 않습니다.",L"Names/colors are saved per system/original channel.\nNormal view and audio remain unchanged."},
+{L"기타 파형",L"Other waveform"},
 {L"표준 파형",L"Standard waveform"},
 {L"코르스코프 파형",L"Corrscope waveform"},
 {L"언어",L"Language"},
@@ -140,8 +184,8 @@ const Pair suffixes[]={
 bool uiEnglish(){return english.load();}
 std::wstring translateUi(std::wstring_view source){
  if(!uiEnglish())return std::wstring(source);
- if(source.find(L"Nintendo Music Studio 1.6.4\r\n\r\n")==0){
-  std::wstring about=L"Nintendo Music Studio 1.6.4\r\n\r\nMusic playback, waveforms/spectra, channel volume/mute and folder playback.\r\n\r\nNSF/NSFE, SPC, GBS, GSF, 2SF, USF, BCSTM/BCWAV, BRSTM/BNS, ADX, VGM/VGZ.\r\nAudio: MP3, WAV, OGG (Vorbis), FLAC. MIDI: MID/MIDI, format 0/1, SF2/DLS or Windows MIDI output.\r\nWii/GameCube: supported stream files; disc/ROM music extraction is not supported.\r\nNES ROM: verified Super Mario Bros. NROM32 programs. GBA ROM: verified Super Mario Advance 1-4 revisions; not universal ROM support.\r\n\r\nF6 Waveform/Spectrum, F7 Spectrum style, F9 Recording view, F12 Remote, F8 MIDI bank.\r\nThe remote includes legacy waveform and Corrscope waveform options.\r\n\r\nProgram/component terms: LICENSE-REVIEW.md and licenses/. Music rights are separate from software licenses.\r\nThis modeless window does not block playback or channel controls.\r\n";
+ if(source.find(L"Nintendo Music Studio 1.6.5\r\n\r\n")==0){
+  std::wstring about=L"Nintendo Music Studio 1.6.5\r\n\r\nMusic playback, waveforms/spectra, channel volume/mute and folder playback.\r\n\r\nNSF/NSFE, SPC, GBS, GSF, 2SF, USF, BCSTM/BCWAV, BRSTM/BNS, ADX, VGM/VGZ.\r\nAudio: MP3, WAV, OGG (Vorbis), FLAC. MIDI: MID/MIDI, format 0/1, SF2/DLS or Windows MIDI output.\r\nWii/GameCube: supported stream files; disc/ROM music extraction is not supported.\r\nNES ROM: verified Super Mario Bros. NROM32 programs. GBA ROM: verified Super Mario Advance 1-4 revisions; not universal ROM support.\r\n\r\nF6 Waveform/Spectrum, F7 Spectrum style, F9 Recording view, F12 Remote, F8 MIDI bank.\r\nThe remote includes legacy waveform and Corrscope waveform options.\r\n\r\nProgram/component terms: LICENSE-REVIEW.md and licenses/. Music rights are separate from software licenses.\r\nThis modeless window does not block playback or channel controls.\r\n";
   auto licenses=source.find(L"Embedded component notices / licenses:");if(licenses!=std::wstring_view::npos)about+=source.substr(licenses);return about;
  }
  for(auto &item:words)if(source==item.first)return std::wstring(item.second);

@@ -108,7 +108,7 @@ void Window::showExport(){
  if(!exportWindow_)throw std::runtime_error("Cannot open export window.");fitToolWindow(exportWindow_,500,245);rememberUiTree(exportWindow_);exportInput_.clear();exportTrack_=-1;syncExportTrack();ShowWindow(exportWindow_,SW_SHOWNORMAL);
 }
 void Window::changeLanguage(bool english){
- setUiLanguage(english);if(remoteWindow_)SendDlgItemMessageW(remoteWindow_,2125,CB_SETCURSEL,english?1:0,0);remoteZoomItems_.clear();
+ setUiLanguage(english);localizeRecordingEditor();if(remoteWindow_)SendDlgItemMessageW(remoteWindow_,2125,CB_SETCURSEL,english?1:0,0);remoteZoomItems_.clear();
  if(exportWindow_){auto combo=GetDlgItem(exportWindow_,2701);auto selected=SendMessageW(combo,CB_GETCURSEL,0,0);SendMessageW(combo,CB_RESETCONTENT,0,0);for(auto label:{L"사용 중인 채널별 WAV + master.wav",L"원본 믹스 WAV (효과 제외)"})SendMessageW(combo,CB_ADDSTRING,0,reinterpret_cast<LPARAM>(translateUi(label).c_str()));SendMessageW(combo,CB_SETCURSEL,selected,0);}
  ModifyMenuW(GetSystemMenu(hwnd_,FALSE),desktop::DefaultAppsCommand,MF_BYCOMMAND|MF_STRING,desktop::DefaultAppsCommand,translateUi(L"기본 앱 설정... (F10)").c_str());DrawMenuBar(hwnd_);
  updateRemote();updateHiddenChannels();savePreferences();labelCacheKey_=0;InvalidateRect(hwnd_,nullptr,FALSE);
@@ -123,9 +123,10 @@ void Window::updateRemote(){
  setUiText(GetDlgItem(remoteWindow_,2105),player_.repeat()?L"반복 켜짐":L"반복 꺼짐");
  setUiText(GetDlgItem(remoteWindow_,2109),spectrumStyle_==0?L"종류: 막대형… (F7)":spectrumStyle_==1?L"종류: 선형… (F7)":L"종류: 가로흐름… (F7)");
  SendDlgItemMessageW(remoteWindow_,2115,BM_SETCHECK,player_.showAllChannels()?BST_CHECKED:BST_UNCHECKED,0);
+ SendDlgItemMessageW(remoteWindow_,2127,BM_SETCHECK,otherWaveform_?BST_CHECKED:BST_UNCHECKED,0);
  SendDlgItemMessageW(remoteWindow_,2122,BM_SETCHECK,legacyWaveformMotion_?BST_CHECKED:BST_UNCHECKED,0);
  SendDlgItemMessageW(remoteWindow_,2123,BM_SETCHECK,corrscopeWaveform_?BST_CHECKED:BST_UNCHECKED,0);
- SendDlgItemMessageW(remoteWindow_,2126,BM_SETCHECK,!corrscopeWaveform_&&!legacyWaveformMotion_?BST_CHECKED:BST_UNCHECKED,0);
+ SendDlgItemMessageW(remoteWindow_,2126,BM_SETCHECK,!otherWaveform_&&!corrscopeWaveform_&&!legacyWaveformMotion_?BST_CHECKED:BST_UNCHECKED,0);
  setUiText(GetDlgItem(remoteWindow_,2114),(L"숨긴 채널 ("+std::to_wstring(hiddenChannelCount())+L")…").c_str());
  float common=player_.commonChannelVolume();auto states=player_.states();if(common<0)common=states.empty()?1:states[0].volume;
  SendDlgItemMessageW(remoteWindow_,2110,TBM_SETRANGE,TRUE,MAKELPARAM(0,int(player_.channelLimit()*100)));
@@ -196,8 +197,10 @@ void Window::showRemote(){
    control(h,WC_COMBOBOXW,L"",CBS_DROPDOWNLIST|WS_TABSTOP|WS_VSCROLL,2119,158,410,224,220);
    control(h,L"BUTTON",L"개별 해제",WS_TABSTOP,2120,398,410,120,28);
    control(h,L"BUTTON",L"구 파형 움직임",WS_TABSTOP|BS_AUTOCHECKBOX,2122,14,450,496,26);
-   control(h,L"BUTTON",L"코르스코프 파형",WS_TABSTOP|BS_AUTOCHECKBOX,2123,14,482,496,26);
-   control(h,L"BUTTON",L"표준 파형",WS_TABSTOP|BS_AUTOCHECKBOX,2126,14,514,496,26);
+   control(h,L"BUTTON",L"기타 파형",WS_TABSTOP|BS_AUTOCHECKBOX,2127,14,482,496,26);
+   control(h,L"BUTTON",L"코르스코프 파형",WS_TABSTOP|BS_AUTOCHECKBOX,2123,14,514,496,26);
+   control(h,L"BUTTON",L"표준 파형",WS_TABSTOP|BS_AUTOCHECKBOX,2126,14,546,496,26);
+   control(h,L"BUTTON",L"녹화뷰 꾸미기…",WS_TABSTOP,2128,14,580,496,30);
    SetTimer(h,1,200,nullptr);return 0;
   }
   if(!self)return DefWindowProcW(h,m,a,b);
@@ -209,9 +212,11 @@ void Window::showRemote(){
    case 2103:self->player_.stop();self->resetSpectrum();break;case 2104:self->nextTrack(1);break;case 2105:self->player_.repeat(!self->player_.repeat());self->savePreferences();break;
    case 2106:PostMessageW(self->hwnd_,WM_KEYDOWN,VK_F9,0);break;case 2107:self->showEqualizer();break;case 2108:self->toggleSpectrum();break;case 2109:self->showSpectrumChoices();break;case 2114:self->showHiddenChannels();break;case 2115:self->player_.showAllChannels(SendDlgItemMessageW(h,2115,BM_GETCHECK,0,0)==BST_CHECKED);self->savePreferences();break;
    case 2120:if(self->selectedWaveZoomChannel_>=0&&size_t(self->selectedWaveZoomChannel_)<self->channelWaveformZoomSteps_.size()){size_t i=size_t(self->selectedWaveZoomChannel_);self->channelWaveformZoomSteps_[i]=-1;if(self->preferencesEnabled_)self->preferences_.values.erase(self->waveformZoomSettingKey(i));self->savePreferences();}break;
-   case 2126:self->corrscopeWaveform_=false;self->legacyWaveformMotion_=false;if(self->corrscopeWorker_)self->corrscopeWorker_->reset();self->waveformTrackers_.clear();self->corrscopeScales_.clear();self->waveformTransitions_.clear();self->savePreferences();break;
-   case 2123:self->corrscopeWaveform_=SendDlgItemMessageW(h,2123,BM_GETCHECK,0,0)==BST_CHECKED;if(self->corrscopeWaveform_)self->legacyWaveformMotion_=false;if(self->corrscopeWorker_)self->corrscopeWorker_->reset();self->waveformTrackers_.clear();self->corrscopeScales_.clear();self->waveformTransitions_.clear();self->savePreferences();break;
-   case 2122:self->legacyWaveformMotion_=SendDlgItemMessageW(h,2122,BM_GETCHECK,0,0)==BST_CHECKED;if(self->legacyWaveformMotion_)self->corrscopeWaveform_=false;if(self->corrscopeWorker_)self->corrscopeWorker_->reset();self->waveformTrackers_.clear();self->corrscopeScales_.clear();self->waveformTransitions_.clear();self->savePreferences();break;
+   case 2128:self->showRecordingEditor();break;
+   case 2127:self->otherWaveform_=SendDlgItemMessageW(h,2127,BM_GETCHECK,0,0)==BST_CHECKED;if(self->otherWaveform_){self->corrscopeWaveform_=false;self->legacyWaveformMotion_=false;}self->otherWaveforms_.clear();self->savePreferences();break;
+   case 2126:self->otherWaveform_=false;self->corrscopeWaveform_=false;self->legacyWaveformMotion_=false;if(self->corrscopeWorker_)self->corrscopeWorker_->reset();self->otherWaveforms_.clear();self->waveformTrackers_.clear();self->corrscopeScales_.clear();self->waveformTransitions_.clear();self->savePreferences();break;
+   case 2123:self->otherWaveform_=false;self->corrscopeWaveform_=SendDlgItemMessageW(h,2123,BM_GETCHECK,0,0)==BST_CHECKED;if(self->corrscopeWaveform_)self->legacyWaveformMotion_=false;if(self->corrscopeWorker_)self->corrscopeWorker_->reset();self->otherWaveforms_.clear();self->waveformTrackers_.clear();self->corrscopeScales_.clear();self->waveformTransitions_.clear();self->savePreferences();break;
+   case 2122:self->otherWaveform_=false;self->legacyWaveformMotion_=SendDlgItemMessageW(h,2122,BM_GETCHECK,0,0)==BST_CHECKED;if(self->legacyWaveformMotion_)self->corrscopeWaveform_=false;if(self->corrscopeWorker_)self->corrscopeWorker_->reset();self->otherWaveforms_.clear();self->waveformTrackers_.clear();self->corrscopeScales_.clear();self->waveformTransitions_.clear();self->savePreferences();break;
   }self->updateRemote();InvalidateRect(self->hwnd_,nullptr,FALSE);}catch(const std::exception&e){self->report(e);}return 0;}
   if(m==WM_COMMAND&&LOWORD(a)==2125&&HIWORD(a)==CBN_SELCHANGE){self->changeLanguage(SendDlgItemMessageW(h,2125,CB_GETCURSEL,0,0)==1);return 0;}
   if(m==WM_COMMAND&&LOWORD(a)==2119&&HIWORD(a)==CBN_SELCHANGE){int choice=int(SendDlgItemMessageW(h,2119,CB_GETCURSEL,0,0));self->selectedWaveZoomChannel_=choice-1;self->updateRemote();return 0;}
@@ -221,7 +226,7 @@ void Window::showRemote(){
  };
  if(!RegisterClassW(&wc)&&GetLastError()!=ERROR_CLASS_ALREADY_EXISTS)throw std::runtime_error("Cannot create recording remote.");
  RECT r{};GetWindowRect(hwnd_,&r);remoteWindow_=CreateWindowExW(WS_EX_TOOLWINDOW|WS_EX_CONTROLPARENT,wc.lpszClassName,L"Nintendo Music Studio · 리모컨",WS_OVERLAPPED|WS_CAPTION|WS_SYSMENU,r.right-570,r.bottom-500,560,500,hwnd_,nullptr,wc.hInstance,this);
- if(!remoteWindow_)throw std::runtime_error("Cannot open recording remote.");fitToolWindow(remoteWindow_,540,562);rememberUiTree(remoteWindow_);SendDlgItemMessageW(remoteWindow_,2119,CB_SETDROPPEDWIDTH,MulDiv(440,toolDpi(remoteWindow_),96),0);updateRemote();ShowWindow(remoteWindow_,screenshot_.empty()?SW_SHOWNORMAL:SW_SHOWNOACTIVATE);
+ if(!remoteWindow_)throw std::runtime_error("Cannot open recording remote.");fitToolWindow(remoteWindow_,540,626);rememberUiTree(remoteWindow_);SendDlgItemMessageW(remoteWindow_,2119,CB_SETDROPPEDWIDTH,MulDiv(440,toolDpi(remoteWindow_),96),0);updateRemote();ShowWindow(remoteWindow_,screenshot_.empty()?SW_SHOWNORMAL:SW_SHOWNOACTIVATE);
 }
 void Window::showSpectrumChoices(){
  auto sync=[&]{CheckRadioButton(spectrumChoiceWindow_,2600,2602,spectrumStyle_==3?2602:2600+spectrumStyle_);};

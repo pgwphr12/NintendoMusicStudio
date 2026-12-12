@@ -4,11 +4,10 @@
 #include <memory>
 #include "Envelope.hpp"
 namespace ngmv {
-// Slowly adapt one uniform display multiplier; never filter, recenter or
+// Hold one uniform display multiplier per track; never filter, recenter or
 // normalize individual points. Reference: 0.1625 input amplitude at 4x = 0.65.
 class CorrscopeDisplayScale {
     float gain_=4.f,level_=0;
-    double hold_=0,warmup_=0;
     bool ready_=false;
 public:
     float update(float amplitude,float peak,double seconds);

@@ -74,25 +74,17 @@ void rescaleBuffer(std::vector<float>& buffer,const std::vector<float>& data,int
 }
 }
 float CorrscopeDisplayScale::update(float amplitude,float peak,double seconds){
+ (void)seconds;
  if(!std::isfinite(amplitude)||!std::isfinite(peak)||amplitude<=.0001f||peak<=0)return gain_;
- const double elapsed=std::isfinite(seconds)?std::clamp(seconds,0.,.1):0.;
- // Estimate a channel's normal strength, not each sample's height. Hold peaks
- // through note releases so natural envelopes are not flattened or pumped.
- if(!ready_){
-  level_=std::max(level_,amplitude);warmup_+=elapsed;
-  if(warmup_<.1)return gain_=std::min(gain_,.95f/peak);
-  gain_=std::clamp(.65f/level_,.125f,256.f);ready_=true;hold_=.75;
- }else{
-  if(amplitude>=level_){level_=amplitude;hold_=.75;}
-  else if(amplitude>=level_*.9f)hold_=.75;
-  else if((hold_-=elapsed)<=0)level_+=float(-std::expm1(-elapsed/4.))*(amplitude-level_);
-  const float target=std::clamp(.65f/std::max(level_,.0001f),.125f,256.f);
-  const double alpha=-std::expm1(-elapsed/(target<gain_?.08:.4));
-  gain_=float(std::exp(std::log(gain_)+alpha*std::log(target/gain_)));
- }
- // A DC-biased signal keeps its real offset, so limit only the common scalar.
- // Never clamp/filter individual waveform points into a different shape.
- return gain_=std::min(gain_,.95f/peak);
+ // Calibrate on the first real signal, not an initial 4x warm-up followed by
+ // a second, smaller height. Keep the reference through releases and silence.
+ // Quiet notes retain their natural dynamics instead of repeatedly pumping AGC.
+ if(!ready_){level_=amplitude;gain_=std::clamp(.65f/level_,.125f,256.f);ready_=true;}
+ else if(amplitude>level_){level_=amplitude;gain_=std::min(gain_,std::clamp(.65f/level_,.125f,256.f));}
+ // Only a newly larger signal/DC offset can lower the common scale. Never
+ // increase it mid-track; track/seek/mode resets already create a fresh scale.
+ gain_=std::min(gain_,.95f/peak);
+ return gain_;
 }
 CorrscopeTrigger::CorrscopeTrigger(size_t size,int rate,double fps):size_(size-size%2),rate_(rate),fps_(fps),buffer_(size_),slope_(size_),window_(size_){if(size_<8||size_>8192||rate<=0||fps<=0)throw std::invalid_argument("Invalid corrscope setup");}
 CorrscopeTrigger::Result CorrscopeTrigger::process(const std::vector<float>& source,int64_t base,int64_t pos){
