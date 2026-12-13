@@ -18,7 +18,7 @@ def imports(path):
  while any(b[at:at+20]):
   p=off(u32(at+12));names.append(b[p:b.index(0,p)].decode('ascii'));at+=20
  return names
-system=set('kernel32 user32 gdi32 shell32 shlwapi advapi32 ole32 oleaut32 comdlg32 comctl32 winmm dxgi dwmapi version imm32 setupapi cfgmgr32 avrt dsound msacm32 powrprof ws2_32 bcrypt ntdll ucrtbase winspool msvcrt mscoree hid'.split())
+system=set('kernel32 user32 gdi32 shell32 shlwapi advapi32 ole32 oleaut32 comdlg32 comctl32 winmm dxgi dwmapi uxtheme version imm32 setupapi cfgmgr32 avrt dsound msacm32 powrprof ws2_32 bcrypt ntdll ucrtbase winspool msvcrt mscoree hid'.split())
 local={p.name.lower() for p in root.glob('*.dll')}
 result={}
 for name in ['NintendoMusicStudio.exe','NMSPlayback.dll','SDL2.dll']:

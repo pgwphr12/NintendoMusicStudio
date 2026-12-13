@@ -31,13 +31,15 @@ class CorrscopeWorker {
     struct State;
     std::unique_ptr<State> state_;
 public:
+    struct Frame {std::vector<std::vector<EnvelopePoint>> waves;std::vector<double> frequencies;};
     CorrscopeWorker();
     ~CorrscopeWorker();
     CorrscopeWorker(const CorrscopeWorker&)=delete;
     CorrscopeWorker& operator=(const CorrscopeWorker&)=delete;
     void reset();
     uint64_t completed();
-    void submit(const std::vector<std::vector<float>>&,const std::vector<size_t>& windows,uint64_t mask,double seconds);
+    void submit(const std::vector<std::vector<float>>&,const std::vector<size_t>& windows,uint64_t mask,double seconds,bool renderWaves=true);
+    Frame frame();
     std::vector<std::vector<EnvelopePoint>> result();
 };
 }

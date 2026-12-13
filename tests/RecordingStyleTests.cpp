@@ -16,6 +16,15 @@ int wmain(int argc,wchar_t**argv){try{
  check(loaded.laneStyle==1&&loaded.laneBackground==s.laneBackground,"Lane style lost");
  check(loaded.background==s.background&&loaded.lineWidth==5&&loaded.fontSize==32&&loaded.labelPosition==4&&!loaded.showNames&&!loaded.bold,"Global style lost");
  check(loaded.channels["channel.a.0"].wave==s.channels["channel.a.0"].wave&&loaded.channel("missing").wave==-1,"Channel colors leaked");
+ check(!loaded.colorByPitch("missing"),"Old settings unexpectedly enable pitch colors");
+ loaded.channels["channel.a.0"].pitchColor=1;
+ check(loaded.colorByPitch("channel.a.0")&&!loaded.colorByPitch("channel.a.1"),"Selected color mode leaked to another channel");
+ loaded.colorModeForAll(1);loaded.channels["channel.a.1"].pitchColor=0;
+ check(loaded.colorByPitch("missing")&&loaded.colorByPitch("channel.a.0")&&!loaded.colorByPitch("channel.a.1"),"Global mode or fixed-color override failed");
+ check(loaded.save(root/L"pitch.ini"),"Pitch settings save failed");RecordingStyle pitch;pitch.load(root/L"pitch.ini");
+ check(pitch.pitchColors&&!pitch.colorByPitch("channel.a.1")&&pitch.colorByPitch("missing"),"Pitch mode restart failed");
+ check(pitch.channel("channel.a.0").wave==s.channel("channel.a.0").wave&&pitch.channel("channel.a.0").name==s.channel("channel.a.0").name,"Apply all damaged names or fixed colors");
+ pitch.colorModeForAll(0);check(!pitch.colorByPitch("channel.a.0")&&!pitch.colorByPitch("missing"),"Disable all left stale overrides");
  for(size_t i=0;i<13;++i){auto c=loaded.cell(i,13);check(c.x>=20&&c.y>=30&&c.x+c.width<=1900&&c.y+c.height<=1050,"Custom layout outside bounds");}
  {std::ofstream out(root/L"bad.ini");out<<"size=9999\nwidth=-2\ncolumns=99\nmarginX=999\nbackground=16777216\nfont=ZZZZ\nname.channel.bad=000a\n";}
  loaded.load(root/L"bad.ini");check(loaded.fontSize==0&&loaded.lineWidth==2&&loaded.columns==0&&loaded.background==-1&&loaded.face==L"Segoe UI"&&loaded.channels.empty(),"Invalid stored values accepted");

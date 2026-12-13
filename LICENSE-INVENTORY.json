@@ -1,9 +1,9 @@
 {
-  "date": "2026-11-24",
-  "version": "1.6.4",
+  "date": "2026-12-13",
+  "version": "1.6.6",
   "scope": "Actual runtime transitive MSBuild compile inputs; file hashes and module/per-file notice mapping. Headers/source archive notices retained separately. Not a legal opinion.",
   "runtime_projects": 13,
-  "compiled_translation_units": 992,
+  "compiled_translation_units": 995,
   "unclassified_translation_units": [],
   "removed_VGM_framework_and_old_ES": true,
   "remaining_conflicting_N64_TUs": [],
@@ -346,7 +346,7 @@
       "path": "@sdl/src/atomic/SDL_atomic.c",
       "SHA256": "65821850a3e64d2272df4b3e8c5e282270750d8e63555f31bcc694af1be06ca3",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -355,7 +355,7 @@
       "path": "@sdl/src/atomic/SDL_spinlock.c",
       "SHA256": "3244d7b2eb428bf553827e9bd60abc2487a8e518bc04e55f51f25c3382fee564",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -364,7 +364,7 @@
       "path": "@sdl/src/audio/directsound/SDL_directsound.c",
       "SHA256": "7ace138013e2b98a3d80a0b32aa04188440afb6de5dd46a94090457b3baea0c1",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -373,7 +373,7 @@
       "path": "@sdl/src/audio/disk/SDL_diskaudio.c",
       "SHA256": "26c29ca5014451ba1ded40b56aee3836892f5d8c4303b237b7b29944de22c159",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -382,7 +382,7 @@
       "path": "@sdl/src/audio/dummy/SDL_dummyaudio.c",
       "SHA256": "6a2752cd02eb90e48c403b23c9e9e018ad0ab04b7da3b0953321e000615dd98c",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -391,7 +391,7 @@
       "path": "@sdl/src/audio/SDL_audio.c",
       "SHA256": "e4ff1836b449f9b00d5eb5d73487fa92ee06afa4df9b2bae76b0f0811e6b7644",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -400,7 +400,7 @@
       "path": "@sdl/src/audio/SDL_audiocvt.c",
       "SHA256": "15c7006f31c8acbfca5bdb4bfb3b9e2aa01cc3e96b8af739a41414b7ecb670a0",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -409,7 +409,7 @@
       "path": "@sdl/src/audio/SDL_audiodev.c",
       "SHA256": "d5d505365b057bc2e5e36e2004c7709e15019654d1ac55e4f4857682e10c07a5",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -418,7 +418,7 @@
       "path": "@sdl/src/audio/SDL_audiotypecvt.c",
       "SHA256": "b74efec714c5e1e69f230845d5c40d9af81d6da49fa97135eae780886557de77",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -427,7 +427,7 @@
       "path": "@sdl/src/audio/SDL_mixer.c",
       "SHA256": "99f00a348c7c50955d88ca5b39e5f0516f04272bedea178665cd076f7a577b35",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -436,7 +436,7 @@
       "path": "@sdl/src/audio/SDL_wave.c",
       "SHA256": "de4ba3818549cec5ebaff14d9ef825d40794a43c1698ee0bd3d5f34c66d076ff",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -445,7 +445,7 @@
       "path": "@sdl/src/audio/wasapi/SDL_wasapi.c",
       "SHA256": "e8fbe5a985083634937e1466d10cf375bd7f81890d3be9d6f40dd1df27f1bd23",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -454,7 +454,7 @@
       "path": "@sdl/src/audio/wasapi/SDL_wasapi_win32.c",
       "SHA256": "6ea78808e312dac002b20e5e3ae92c68f5215e5e47c066dfd575fde5ccc9a2d5",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -463,7 +463,7 @@
       "path": "@sdl/src/audio/winmm/SDL_winmm.c",
       "SHA256": "4e5970c88b89f83a843b049a28c7f75ad0a437c3f8c801603bc066edcd0f4b37",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -472,7 +472,7 @@
       "path": "@sdl/src/core/windows/SDL_hid.c",
       "SHA256": "c36706c488daf1b22e5513d74a43b46d362a8a1ce0c86309d40f92d04d3ba36c",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -481,7 +481,7 @@
       "path": "@sdl/src/core/windows/SDL_immdevice.c",
       "SHA256": "cee2067c5223141cc5e2e2260e3288333b8abebe804a9eb85a4b2ff16e4274ff",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -490,7 +490,7 @@
       "path": "@sdl/src/core/windows/SDL_windows.c",
       "SHA256": "e538fba554579cbaa106f673e056ac1103d7778926d890c3a2b6a8b29f099971",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -499,7 +499,7 @@
       "path": "@sdl/src/core/windows/SDL_xinput.c",
       "SHA256": "ef5186df3f6e6f5b208ddad45077979ca39fdf27d98058333a159f3bd0650b0e",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -508,7 +508,7 @@
       "path": "@sdl/src/cpuinfo/SDL_cpuinfo.c",
       "SHA256": "f25097f5fbad3854e227e0fc7e88b9ad8e5d256dbd6cc76331eef5902aa083d9",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -517,7 +517,7 @@
       "path": "@sdl/src/dynapi/SDL_dynapi.c",
       "SHA256": "e727369a179e7d153f995e3031442b6ee818a3970b8f2116e67c4ddc17dbb1cb",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -526,7 +526,7 @@
       "path": "@sdl/src/events/imKStoUCS.c",
       "SHA256": "42249d62615111fcb267fa41c41909ffddb6686a589419e13061c14594c48a20",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -535,7 +535,7 @@
       "path": "@sdl/src/events/SDL_clipboardevents.c",
       "SHA256": "bb480334b444d33df4293001c4c94cad1e76fa807ad68346fb940e522eabd866",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -544,7 +544,7 @@
       "path": "@sdl/src/events/SDL_displayevents.c",
       "SHA256": "04241c55a1645e55ddb2743cfe5c5449f3232ca255154ffafc7cff769639dcad",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -553,7 +553,7 @@
       "path": "@sdl/src/events/SDL_dropevents.c",
       "SHA256": "c3d7ccd516efefcff4bb2aece26cb0ef2807c4d2376e9e6ff9fe077572bbefe9",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -562,7 +562,7 @@
       "path": "@sdl/src/events/SDL_events.c",
       "SHA256": "cc38ad622f6e69a2b62096e38da2812a891acb1c6b474406adda0c990a03a644",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -571,7 +571,7 @@
       "path": "@sdl/src/events/SDL_gesture.c",
       "SHA256": "608b977b6e416b0df895e56e4cf607194c4e35bca89474a2ec1220b21263921e",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -580,7 +580,7 @@
       "path": "@sdl/src/events/SDL_keyboard.c",
       "SHA256": "e0b228b2e3a0e378f9a10707390151e666dbc6c9e9daddc873ff8d3f976688ca",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -589,7 +589,7 @@
       "path": "@sdl/src/events/SDL_keysym_to_scancode.c",
       "SHA256": "06248262e744e2ed68ea9a7d6b8aa5557f898fd6e78137dbba321407b2949b50",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -598,7 +598,7 @@
       "path": "@sdl/src/events/SDL_mouse.c",
       "SHA256": "32892687b5b130d864f9755112efa19c6b17c96d0514f74c804fa210cca4cbbe",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -607,7 +607,7 @@
       "path": "@sdl/src/events/SDL_quit.c",
       "SHA256": "ebdf00f8d83ca07f02a54644abb3d4156b07aa6c46f36aabe10317c91d2bef8d",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -616,7 +616,7 @@
       "path": "@sdl/src/events/SDL_scancode_tables.c",
       "SHA256": "d55fe43099e1293cabfd514b2006a6bcff7388d5a1e547bda2db0e87a0391e70",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -625,7 +625,7 @@
       "path": "@sdl/src/events/SDL_touch.c",
       "SHA256": "e03e265906d47d93b24d1006b081957575f34dcd04d3d28fb1e3b216a638cbcf",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -634,7 +634,7 @@
       "path": "@sdl/src/events/SDL_windowevents.c",
       "SHA256": "571e651fa0c94fde500e9c1198430d353759c8efbb3663442ccbf5b4d41d80d5",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -643,7 +643,7 @@
       "path": "@sdl/src/file/SDL_rwops.c",
       "SHA256": "8ede7ee6d0aba0fe73b5afe88f8084fd53b303f1da1e47e088ef0464c95b27d4",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -652,7 +652,7 @@
       "path": "@sdl/src/filesystem/windows/SDL_sysfilesystem.c",
       "SHA256": "7ba62cf15a4161719fd463a601a4be79238f14f5e0ca18257d238208f894924c",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -661,7 +661,7 @@
       "path": "@sdl/src/haptic/dummy/SDL_syshaptic.c",
       "SHA256": "f5c7686f2d9384f3b3a093840b7eb0af9dc6383e8010122972158fb799d744df",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -670,7 +670,7 @@
       "path": "@sdl/src/haptic/SDL_haptic.c",
       "SHA256": "06818b77091783eb016a921ecc461099e9d46857a56f01bd5c20442d9abf4c7b",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -679,7 +679,7 @@
       "path": "@sdl/src/hidapi/SDL_hidapi.c",
       "SHA256": "ee11fec9d9060eedda5064e4ccba7d86f09fbbbd0a0e9279bb4c017df83cce06",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -688,7 +688,7 @@
       "path": "@sdl/src/joystick/controller_type.c",
       "SHA256": "406d0e6436e4f0bc07a6a20e157663e9b2dcb9d21e9c12d99af43a8b7dee423e",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -697,7 +697,7 @@
       "path": "@sdl/src/joystick/dummy/SDL_sysjoystick.c",
       "SHA256": "0fafaf3d028ac34ed1ebc8205f489c3cb2386059c6f5f1e71aa4d4c3e0235555",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -706,7 +706,7 @@
       "path": "@sdl/src/joystick/SDL_gamecontroller.c",
       "SHA256": "5941c31acb37c07c85053937e2bf26cf7cddf8a0103abc53ca06a317784f1e02",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -715,7 +715,7 @@
       "path": "@sdl/src/joystick/SDL_joystick.c",
       "SHA256": "f0fc796182edc9d4c80e0259d758f39a7038c344c2a8260b9d85974f6cf9fa39",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -724,7 +724,7 @@
       "path": "@sdl/src/joystick/SDL_steam_virtual_gamepad.c",
       "SHA256": "8bae8e5c4285cb30bf4f4555d83c30338c92d5e89ed529e9c460b7db3f55bcb0",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -733,7 +733,7 @@
       "path": "@sdl/src/libm/e_atan2.c",
       "SHA256": "0d03110622a921fcb98ecacee1a1940828d2d647672f3707036ab9117d006783",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -742,7 +742,7 @@
       "path": "@sdl/src/libm/e_exp.c",
       "SHA256": "a462bcf79dcaf61644868bb6727fa5b7050c6ed024560128afec9ae22335d00d",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -751,7 +751,7 @@
       "path": "@sdl/src/libm/e_fmod.c",
       "SHA256": "d0ea31a51ef4f1a867db538ac37a04c30dd03d7cb40330657462fe5c9aceaa83",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -760,7 +760,7 @@
       "path": "@sdl/src/libm/e_log.c",
       "SHA256": "8f6e13bd28818e5aec0a054eb82e7618b0613fdc7a9015e6e92f22c4c5f9ad34",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -769,7 +769,7 @@
       "path": "@sdl/src/libm/e_log10.c",
       "SHA256": "e73d2cee8d2d2b159e6b8ef845ee3f5ea9e1939513248b6c4dd9c9d2cea58e1d",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -778,7 +778,7 @@
       "path": "@sdl/src/libm/e_pow.c",
       "SHA256": "ac26220798ad9f92bc051aa5102ae41a0fe50b1c8750f5f90353252c5a948512",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -787,7 +787,7 @@
       "path": "@sdl/src/libm/e_rem_pio2.c",
       "SHA256": "1ac21ab0b0e9af26735f6721009d0e450307342887de59917c40f387a93facd1",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -796,7 +796,7 @@
       "path": "@sdl/src/libm/e_sqrt.c",
       "SHA256": "896854b7d60474d94a5ff00b6403687f39643eadb475abb86d338b80fc42ad0b",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -805,7 +805,7 @@
       "path": "@sdl/src/libm/k_cos.c",
       "SHA256": "4b2c26938fe7e8c6f290fd3cb1153c6f90233feef551b119c8445dc4326dbee8",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -814,7 +814,7 @@
       "path": "@sdl/src/libm/k_rem_pio2.c",
       "SHA256": "fa58ef8e8285f1bb6abbcff6d29569409b6193c6211ead37adaf55baa6ad9921",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -823,7 +823,7 @@
       "path": "@sdl/src/libm/k_sin.c",
       "SHA256": "b0f839460e1cdfb9dd153cf59fb5b809444608c86c543bc9deeaf625fae1c4f8",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -832,7 +832,7 @@
       "path": "@sdl/src/libm/k_tan.c",
       "SHA256": "994fbd01891124125ad60300fb76910e764578ee0583c887113c4c056110fb5f",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -841,7 +841,7 @@
       "path": "@sdl/src/libm/s_atan.c",
       "SHA256": "4f78ab056d52a0069bbe0d6407f728617b554b0d05ca12ede9a2f45495f8e052",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -850,7 +850,7 @@
       "path": "@sdl/src/libm/s_copysign.c",
       "SHA256": "77bd6bbb14e8d48d36a3de82b4b44a67a467b62deded049550bbe2943d9f87df",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -859,7 +859,7 @@
       "path": "@sdl/src/libm/s_cos.c",
       "SHA256": "4dbbf78b9c033fdab1792425320c48193dfd744703d3fa51543ca63aeed25f22",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -868,7 +868,7 @@
       "path": "@sdl/src/libm/s_fabs.c",
       "SHA256": "86bd76f0a0da8f50b9c116b44910c9d99fa90d853d278c72c805d4fe91bba836",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -877,7 +877,7 @@
       "path": "@sdl/src/libm/s_floor.c",
       "SHA256": "e7e7ac75c1ebed1b0a4a5918d1e306c4721973cac08e94eaa69961a506c22fad",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -886,7 +886,7 @@
       "path": "@sdl/src/libm/s_scalbn.c",
       "SHA256": "bfaa70b4f8f9009e536d65bcf4a77ee285de67f901532ea9c7443a32eb7b9de6",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -895,7 +895,7 @@
       "path": "@sdl/src/libm/s_sin.c",
       "SHA256": "d81f108164532fc91cabc2b5f3d5e7fc81916782d5f43d063022941dba0a8775",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -904,7 +904,7 @@
       "path": "@sdl/src/libm/s_tan.c",
       "SHA256": "c44d012fd835de5a016f9176dcfb1adf0cd5702b6ec6f79f6ef85bb6deba5cfd",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -913,7 +913,7 @@
       "path": "@sdl/src/loadso/windows/SDL_sysloadso.c",
       "SHA256": "614922c0345e22949b3cf3b3ed6fb515082cc2f91dd0d298dfaa3cfad6760597",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -922,7 +922,7 @@
       "path": "@sdl/src/locale/SDL_locale.c",
       "SHA256": "c09dda5c395427586e1ab6012d1462cca3216d7eb243e1104a361eac9a78d012",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -931,7 +931,7 @@
       "path": "@sdl/src/locale/windows/SDL_syslocale.c",
       "SHA256": "798c8cd0bc0757392051793917dcc5c0f0e39929d2a79a6a5342e65d827a8af7",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -940,7 +940,7 @@
       "path": "@sdl/src/misc/SDL_url.c",
       "SHA256": "6886acca04bbd3c38fab58fe8c40f36b746e49edaa3305435a53d474fa4698b0",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -949,7 +949,7 @@
       "path": "@sdl/src/misc/windows/SDL_sysurl.c",
       "SHA256": "f32eca238bdb303c5f03aa0d7edadec83890cf4ed8520bcf525d9499c5a4f979",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -958,7 +958,7 @@
       "path": "@sdl/src/power/SDL_power.c",
       "SHA256": "f4041e430240923064638c4800eaaa552a1dc40208cf92aaee2de261f21997e3",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -967,7 +967,7 @@
       "path": "@sdl/src/power/windows/SDL_syspower.c",
       "SHA256": "6c705062a31f5ff88f5757af3f42da9ceef76a0a3dd2d5edb04cb693c4e7e479",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -976,7 +976,7 @@
       "path": "@sdl/src/render/direct3d/SDL_render_d3d.c",
       "SHA256": "8662f60a830fd51a3db91ed7d66e7632231efb42630f24d71cdd586418186330",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -985,7 +985,7 @@
       "path": "@sdl/src/render/direct3d/SDL_shaders_d3d.c",
       "SHA256": "c870bb9fca363849c8aa4b51bfc6aa8f818815625930db0d5979d0ef165fcb61",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -994,7 +994,7 @@
       "path": "@sdl/src/render/direct3d11/SDL_render_d3d11.c",
       "SHA256": "94260fd2eaa60cafce3898a349a3a6495530145c0774587a03523a2d6e6ff05e",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1003,7 +1003,7 @@
       "path": "@sdl/src/render/direct3d11/SDL_shaders_d3d11.c",
       "SHA256": "5912f013470d911beda554d4aa0742e1d87b28f7a74240e85fad51230e3a6bef",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1012,7 +1012,7 @@
       "path": "@sdl/src/render/direct3d12/SDL_render_d3d12.c",
       "SHA256": "a0474c6d8af87a39f028e18c79ba5943dfad75454b488cd6a5143d6014d6a7ea",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1021,7 +1021,7 @@
       "path": "@sdl/src/render/direct3d12/SDL_shaders_d3d12.c",
       "SHA256": "0f902057b99d1affd24742d31a1843fb014b06390aad0c5fd8bcdcbafd335115",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1030,7 +1030,7 @@
       "path": "@sdl/src/render/opengl/SDL_render_gl.c",
       "SHA256": "9b19042bcdd4033190cc15a26cd7dcf033483faa97ffa12079b5776847d690b8",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1039,7 +1039,7 @@
       "path": "@sdl/src/render/opengl/SDL_shaders_gl.c",
       "SHA256": "992472618e7e5ec97653f078a1e699da0caaaf43bcd5149e061c4ca58876aaf3",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1048,7 +1048,7 @@
       "path": "@sdl/src/render/opengles/SDL_render_gles.c",
       "SHA256": "c88da8218e09669cc3116fb09771daf02ffa02aa20fa92b124f1e663b3ed72a0",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1057,7 +1057,7 @@
       "path": "@sdl/src/render/opengles2/SDL_render_gles2.c",
       "SHA256": "41587d2554c11c31c051ca277724b074c8789358ea958c27c88b3449d9f669d9",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1066,7 +1066,7 @@
       "path": "@sdl/src/render/opengles2/SDL_shaders_gles2.c",
       "SHA256": "1c14eb8209ede9f13358e6ebc0abaa5ea876711f2c6853b9b214339c5e73fdea",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1075,7 +1075,7 @@
       "path": "@sdl/src/render/ps2/SDL_render_ps2.c",
       "SHA256": "151995470be5c181c523538515662fcd0963f54a06eee6f21d350bd479e6a453",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1084,7 +1084,7 @@
       "path": "@sdl/src/render/psp/SDL_render_psp.c",
       "SHA256": "ca7ac785caed9986c5ce2bc7eb5ab9a5ddddefa3965647b57087a248ae7d1435",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1093,7 +1093,7 @@
       "path": "@sdl/src/render/SDL_d3dmath.c",
       "SHA256": "db8c2a3c0d12843f35de0ff41baa574916eacf1e28ac7dd15f417f4e243212f4",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1102,7 +1102,7 @@
       "path": "@sdl/src/render/SDL_render.c",
       "SHA256": "925eb843f72cffeccf403f14b536756753183935ef5c97f2a4af695203555d69",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1111,7 +1111,7 @@
       "path": "@sdl/src/render/SDL_yuv_sw.c",
       "SHA256": "c36e5e4f18eb7d01daebe902b5fac9bbcfa3e9aac404756b1d1729a52ed16f98",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1120,7 +1120,7 @@
       "path": "@sdl/src/render/software/SDL_blendfillrect.c",
       "SHA256": "5a411244708f1aaa4a23a925223cff13c9f517f94d9953d9f478929dfe76606c",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1129,7 +1129,7 @@
       "path": "@sdl/src/render/software/SDL_blendline.c",
       "SHA256": "ec846b511f0bd2cac24d7652d6db1f83fc4b91ad6ab8fd1ff7a56fc68bbe32b8",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1138,7 +1138,7 @@
       "path": "@sdl/src/render/software/SDL_blendpoint.c",
       "SHA256": "db9d73fbffd718dd2707ee888245cfc92720f074d2521a472792dd5dd6a16ff1",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1147,7 +1147,7 @@
       "path": "@sdl/src/render/software/SDL_drawline.c",
       "SHA256": "7d25c3c93f976f39f1ec688dff8d9b5c25e19a6ea7b9eab3b71920ce530c5159",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1156,7 +1156,7 @@
       "path": "@sdl/src/render/software/SDL_drawpoint.c",
       "SHA256": "208504806b04f5c03e6fa048b0efe4c1fef0ce6982a4bcd525108166647a4400",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1165,7 +1165,7 @@
       "path": "@sdl/src/render/software/SDL_render_sw.c",
       "SHA256": "59d1ba984ec8f22232c97f7fdd5c232058019db05abd6ced9a03e500b696ce37",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1174,7 +1174,7 @@
       "path": "@sdl/src/render/software/SDL_rotate.c",
       "SHA256": "441552efd3010cfc10127f9c31ddc8f7332ef6173b908abd79498187f213de8e",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1183,7 +1183,7 @@
       "path": "@sdl/src/render/software/SDL_triangle.c",
       "SHA256": "1bd1ca1ddbe48fa83a7b9da1a992a420e26027c1866eb38a5b4b828d67c1825a",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1192,7 +1192,7 @@
       "path": "@sdl/src/render/vitagxm/SDL_render_vita_gxm.c",
       "SHA256": "a0b7d7c9d4e758830ce3c152313d3cec863446fdfe86fe38aee9cec8f68b630e",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1201,7 +1201,7 @@
       "path": "@sdl/src/render/vitagxm/SDL_render_vita_gxm_memory.c",
       "SHA256": "8009c586c720eff4e085e651169dd1035d9c865109bf3ec9ae53c3ca7a2fcd84",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1210,7 +1210,7 @@
       "path": "@sdl/src/render/vitagxm/SDL_render_vita_gxm_tools.c",
       "SHA256": "925a948bebf0225ad8bd187731c00b5bb77744ef03609fe1f67db271a08f44e2",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1219,7 +1219,7 @@
       "path": "@sdl/src/SDL.c",
       "SHA256": "df35a5a92d7209c98710d6452ff683d405e8608ef06b9549c0fb10358d7cf485",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1228,7 +1228,7 @@
       "path": "@sdl/src/SDL_assert.c",
       "SHA256": "56f00cd726d8fe924fb74199e501e5df7235146229d7d44c26e83543784d4860",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1237,7 +1237,7 @@
       "path": "@sdl/src/SDL_dataqueue.c",
       "SHA256": "73eb147cf2a72a6b777c3d55f9f3ddcc2043aa6421a85ac99876bfd3dccaa428",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1246,7 +1246,7 @@
       "path": "@sdl/src/SDL_error.c",
       "SHA256": "5bbe96b46f6b5dcd9e021e93cdacff3a3f2ad62f9ed6c5e23202c18fe38f30b8",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1255,7 +1255,7 @@
       "path": "@sdl/src/SDL_guid.c",
       "SHA256": "815c4a3b498bc1ed8541f3745caa8753ccd05d2c1b0ba0137f4452ef2507171b",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1264,7 +1264,7 @@
       "path": "@sdl/src/SDL_hints.c",
       "SHA256": "6fb9bc23d140ff5cee40149b50c02780e10e02efdbca6ffaf3abfa661e5b7ad5",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1273,7 +1273,7 @@
       "path": "@sdl/src/SDL_list.c",
       "SHA256": "c4ef1a9b8987a0cbbc3cbab1b5250f4fb4812157d8fb07a1d2c49f0f1faabeb8",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1282,7 +1282,7 @@
       "path": "@sdl/src/SDL_log.c",
       "SHA256": "96aec3eca80256771088023a115b10a63a19902bbf44a81145310bd0637c5da9",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1291,7 +1291,7 @@
       "path": "@sdl/src/SDL_utils.c",
       "SHA256": "73cefd0d48b3d48e46a91075f2511e5e4e280c18b606abca7ca37e24a1bc69a2",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1300,7 +1300,7 @@
       "path": "@sdl/src/sensor/dummy/SDL_dummysensor.c",
       "SHA256": "b80755c4934d24e11e81c40909a9ba96c0b027536ac98adddd74fd8ae3ab7f4f",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1309,7 +1309,7 @@
       "path": "@sdl/src/sensor/SDL_sensor.c",
       "SHA256": "d4d3692c52401514b654eeb08e7af8dfac44b1feeb244d298b90420776af75cc",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1318,7 +1318,7 @@
       "path": "@sdl/src/stdlib/SDL_crc16.c",
       "SHA256": "b1935f9943c0ef3add4f14af766561b0eac20ca4aadc3f672ac748acd5e7a538",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1327,7 +1327,7 @@
       "path": "@sdl/src/stdlib/SDL_crc32.c",
       "SHA256": "153408ff87a5e00e66a8fe9579c0d163c7c571b8325acbb1870608e18450698a",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1336,7 +1336,7 @@
       "path": "@sdl/src/stdlib/SDL_getenv.c",
       "SHA256": "8a994b90496382d4b23084269e53bcba876d4218852724318c40b98e9a7519a9",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1345,7 +1345,7 @@
       "path": "@sdl/src/stdlib/SDL_iconv.c",
       "SHA256": "38d6a85866964b36a92dfbb5ff77757d2f545ed07f412c9520b249b6c76f29e4",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1354,7 +1354,7 @@
       "path": "@sdl/src/stdlib/SDL_malloc.c",
       "SHA256": "908b28e1c916d1a75f47aa1f018601156eb3b8e25df5fa4cca0ccb8737be3469",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1363,7 +1363,7 @@
       "path": "@sdl/src/stdlib/SDL_mslibc.c",
       "SHA256": "f44d496db080b2c5ce5565e06d77e03da818a7a6a3459f2e93d276bba53709e3",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1372,7 +1372,7 @@
       "path": "@sdl/src/stdlib/SDL_qsort.c",
       "SHA256": "0a4db58b6d47c0929bcbde0e009930e3699d58b11f3f35a857080d5261a2e829",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1381,7 +1381,7 @@
       "path": "@sdl/src/stdlib/SDL_stdlib.c",
       "SHA256": "ba0d93cf67c27bc45ba64af64e5dbe9e71074dbdf9cc57764ac3f806fd11637e",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1390,7 +1390,7 @@
       "path": "@sdl/src/stdlib/SDL_string.c",
       "SHA256": "87234a60677f5c8f92c145d5f7f4ea301bfed596509457887c59acc648f46dce",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1399,7 +1399,7 @@
       "path": "@sdl/src/stdlib/SDL_strtokr.c",
       "SHA256": "5ea31bc039ff0d58af0d41343491da3e885d0059ded02a60456be48f3dde4458",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1408,7 +1408,7 @@
       "path": "@sdl/src/thread/generic/SDL_syscond.c",
       "SHA256": "5e0b7ff0e4678b683d3dcf195bffd0cd651c52c9b5c65530ce22148e78e0e1ed",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1417,7 +1417,7 @@
       "path": "@sdl/src/thread/SDL_thread.c",
       "SHA256": "e9298de360a5f2956af60ade379dc155c05297ab04a6f3c2ecd9d2fd32ca17b1",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1426,7 +1426,7 @@
       "path": "@sdl/src/thread/windows/SDL_syscond_cv.c",
       "SHA256": "7fc7959ca4576f7405f128a1e4fbee862ab17549c6010f13abfbb490b5f5319c",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1435,7 +1435,7 @@
       "path": "@sdl/src/thread/windows/SDL_sysmutex.c",
       "SHA256": "78e4cdb9f2d28af497e295ae08fed28bcf7ce8d5050f0bc8365d2b4ab93e1525",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1444,7 +1444,7 @@
       "path": "@sdl/src/thread/windows/SDL_syssem.c",
       "SHA256": "6f74087ebfe725ea107603f9a8529b5c708b7aa57b0806393362da362145504d",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1453,7 +1453,7 @@
       "path": "@sdl/src/thread/windows/SDL_systhread.c",
       "SHA256": "3fff708bbb79fa3038ec6f983764d28429f37220b490e06739e330576635da3a",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1462,7 +1462,7 @@
       "path": "@sdl/src/thread/windows/SDL_systls.c",
       "SHA256": "e7ca7a5a78341b11efeacccb594a11562a8e22097d141452e652ab54fa492a51",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1471,7 +1471,7 @@
       "path": "@sdl/src/timer/SDL_timer.c",
       "SHA256": "b49d70e1cd9950bc59c2d6447f6b7b1ef65e2a5ffbc6e9294462d0b64c4deff5",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1480,7 +1480,7 @@
       "path": "@sdl/src/timer/windows/SDL_systimer.c",
       "SHA256": "f4a2258aa17659dde184d8b473966f6d476ec99178de95a52b767aec9e3b767e",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1489,7 +1489,7 @@
       "path": "@sdl/src/video/dummy/SDL_nullevents.c",
       "SHA256": "bf1128c56b929491cb0de92d48fe6e64af4ab1ea95a0030c2dcd12a0b4ca54db",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1498,7 +1498,7 @@
       "path": "@sdl/src/video/dummy/SDL_nullframebuffer.c",
       "SHA256": "99bee38be2b23695656645be11164768f798cb48a873af00ce0177f55da3bf5d",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1507,7 +1507,7 @@
       "path": "@sdl/src/video/dummy/SDL_nullvideo.c",
       "SHA256": "551f8f44ef25bde8e610cf15c96d2bb70744e1c798832ef07661b0b343fbc47e",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1516,7 +1516,7 @@
       "path": "@sdl/src/video/SDL_blit.c",
       "SHA256": "bac624c894c6b1db4c612c6da94b0e579d5c93c48bf191ce9d7fc0744becef24",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1525,7 +1525,7 @@
       "path": "@sdl/src/video/SDL_blit_0.c",
       "SHA256": "34e03c37c9a656522eacd8124899701e63fa945f44583999d75a24aec6ddc0d9",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1534,7 +1534,7 @@
       "path": "@sdl/src/video/SDL_blit_1.c",
       "SHA256": "31c55949e327195100680c49dc27953b83dd1b7c9b157e898934395d2dd665f1",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1543,7 +1543,7 @@
       "path": "@sdl/src/video/SDL_blit_A.c",
       "SHA256": "c257e0d59b3557b0445fade9e971d61283d33a1decac4fdc3bceb693fce4279c",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1552,7 +1552,7 @@
       "path": "@sdl/src/video/SDL_blit_auto.c",
       "SHA256": "ab00e2faab4250cd68a380391283593c58eb5cecacaebc8b77933a6f48f2e907",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1561,7 +1561,7 @@
       "path": "@sdl/src/video/SDL_blit_copy.c",
       "SHA256": "008444e6280e59abb5c8df31932e99d73473205134001accf58605cdd025df8d",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1570,7 +1570,7 @@
       "path": "@sdl/src/video/SDL_blit_N.c",
       "SHA256": "a82817a9d65e11d83bb748ed30a22ad2af9475e747c86a5429182decf88dbe12",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1579,7 +1579,7 @@
       "path": "@sdl/src/video/SDL_blit_slow.c",
       "SHA256": "73f5b8e63c0da8ff1e435335574937f137b483770315cd319d3f91b84700a0cc",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1588,7 +1588,7 @@
       "path": "@sdl/src/video/SDL_bmp.c",
       "SHA256": "17ddb0e5169af34da017c4dc6c9049c5755eb9463a3193031485a49cf0164c07",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1597,7 +1597,7 @@
       "path": "@sdl/src/video/SDL_clipboard.c",
       "SHA256": "c33638e37e38057b2c2bbf0bc607ec3b6d7f87088287beb7e81142fa6c2f0843",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1606,7 +1606,7 @@
       "path": "@sdl/src/video/SDL_egl.c",
       "SHA256": "9e57f75d0b4e05326c3dd7d06a83e8439e605a74e55b2e380a0b315d4be1a5b0",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1615,7 +1615,7 @@
       "path": "@sdl/src/video/SDL_fillrect.c",
       "SHA256": "e6d467eb24c240b60c7352df68630c40abe58f43655a6edb892a68e2b1d8e8a9",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1624,7 +1624,7 @@
       "path": "@sdl/src/video/SDL_pixels.c",
       "SHA256": "3efdec4262495a12d28f1fdb66e70482e34101b3e4d302c0d8f87a24c700e5b9",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1633,7 +1633,7 @@
       "path": "@sdl/src/video/SDL_rect.c",
       "SHA256": "5fc09c8e32ef5e1f04ab4afd4bf0d3f3aa164bad243441695ffda7f9aa935a82",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1642,7 +1642,7 @@
       "path": "@sdl/src/video/SDL_RLEaccel.c",
       "SHA256": "7b5b583ce34de9c13fb38a3c2f8d097b97798d1b22a7ca85cb7724958d433ce1",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1651,7 +1651,7 @@
       "path": "@sdl/src/video/SDL_shape.c",
       "SHA256": "3b95b809e2e35e53c4a3f0431b2d0bc3a669aa2e7c68760b1231341c2bbc91c5",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1660,7 +1660,7 @@
       "path": "@sdl/src/video/SDL_stretch.c",
       "SHA256": "235f4c58830d1d7f0efc5a6b13f22838eccf04aa1c653f37534af2c6c7356a4b",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1669,7 +1669,7 @@
       "path": "@sdl/src/video/SDL_surface.c",
       "SHA256": "e2c324858b829a0afebc0ce04c983178347c24adb08d9738118c06fc39f3bbf5",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1678,7 +1678,7 @@
       "path": "@sdl/src/video/SDL_video.c",
       "SHA256": "0c210d4079aff4dc52c292321182bc884ef9c1c408582a8a6bb4cd23a9f5d53e",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1687,7 +1687,7 @@
       "path": "@sdl/src/video/SDL_vulkan_utils.c",
       "SHA256": "58ba7806830c96a6103b7cc91b25537a0ebbde3ad3a895ece988d54cae77482e",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1696,7 +1696,7 @@
       "path": "@sdl/src/video/SDL_yuv.c",
       "SHA256": "c9460ed17f6634b88718425952d838887c5b3236937d81022e0b4f697c7fcf65",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1705,7 +1705,7 @@
       "path": "@sdl/src/video/yuv2rgb/yuv_rgb_lsx.c",
       "SHA256": "08e94efbf56c5ed1b393856947e7764cdc1e6e2def3cd8d01b2da24b34785a6a",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1714,7 +1714,7 @@
       "path": "@sdl/src/video/yuv2rgb/yuv_rgb_sse.c",
       "SHA256": "20d3e9977854ce54d896c0dd6879cd4e7310ae30b3f6d25b61dda657706be104",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
@@ -1723,14 +1723,23 @@
       "path": "@sdl/src/video/yuv2rgb/yuv_rgb_std.c",
       "SHA256": "10fa082da80e436cac6f34834f11edea689339845ca60a99360a90f8baed663f",
       "targets": [
-        "SDL2-static"
+        "SDL2"
       ],
       "declared_terms": "Zlib",
       "evidence": "Bundled SDL2 archive LICENSE.txt"
     },
     {
       "path": "src/app/main.cpp",
-      "SHA256": "d165ca4ba3a5bb9eef8a2d015cca6f564902fa3c9f69b9fb8d6a49e7a4ae2df4",
+      "SHA256": "42d47645470ae97641e7df10444e1f30d37a8e040660f731b06ca8295805665b",
+      "targets": [
+        "NintendoGameMusicViewer"
+      ],
+      "declared_terms": "GPL-2.0-or-later",
+      "evidence": "SPDX/header or project LICENSE + THIRD_PARTY_NOTICES.md"
+    },
+    {
+      "path": "src/app/Updates.cpp",
+      "SHA256": "94a6b5f1ab1ae754c66e4dc005d0ad92d33f97dae6de2c3d225d8b9f820d205d",
       "targets": [
         "NintendoGameMusicViewer"
       ],
@@ -1946,7 +1955,7 @@
     },
     {
       "path": "src/ui/ExtraWindows.cpp",
-      "SHA256": "f48d9e80cab51914103fb9189565b71459b2b3bf01b939ebaa18a6d2fe9c76b9",
+      "SHA256": "2af4cc325722cc8b2dc0d5b6f7dc1ca68ea399883c3d9a27042371955476e9f6",
       "targets": [
         "NintendoGameMusicViewer"
       ],
@@ -1955,7 +1964,16 @@
     },
     {
       "path": "src/ui/HiddenChannels.cpp",
-      "SHA256": "a7bfb0240c549da88651cced34bc85667977dffd47dba26798aa1e9609a192d4",
+      "SHA256": "518c3cbc851559372d55df7cb38cb68abf9cf0debd5a4963d4892502f9ac1df5",
+      "targets": [
+        "NintendoGameMusicViewer"
+      ],
+      "declared_terms": "GPL-2.0-or-later",
+      "evidence": "SPDX/header or project LICENSE + THIRD_PARTY_NOTICES.md"
+    },
+    {
+      "path": "src/ui/RecordingCustomize.cpp",
+      "SHA256": "fb353941bea43de0a8dad89cb194108767bf6c617db85a43ccffd43b0abc79d8",
       "targets": [
         "NintendoGameMusicViewer"
       ],
@@ -1972,8 +1990,17 @@
       "evidence": "SPDX/header or project LICENSE + THIRD_PARTY_NOTICES.md"
     },
     {
+      "path": "src/ui/Tracks.cpp",
+      "SHA256": "caada169a4a34e828d5463f903e362d2facd4c1d199b768b2d4a05c1078515d4",
+      "targets": [
+        "NintendoGameMusicViewer"
+      ],
+      "declared_terms": "GPL-2.0-or-later",
+      "evidence": "SPDX/header or project LICENSE + THIRD_PARTY_NOTICES.md"
+    },
+    {
       "path": "src/ui/UiLanguage.cpp",
-      "SHA256": "b16363210768cbe4568c5e8b5956d77fa3ded700e1c4a8ee1e3cb2e804072f4a",
+      "SHA256": "f668616b908c8f155a4a7c360833d728d31085ca00151867ede8c0b5c5566e87",
       "targets": [
         "NintendoGameMusicViewer"
       ],
@@ -1982,7 +2009,7 @@
     },
     {
       "path": "src/ui/Window.cpp",
-      "SHA256": "b12d150a6071509defe654f06986e51a80ce9b8ada3376752d096cdc2c11c0f7",
+      "SHA256": "9d8ae8083fe282b91922b914125ac5bd4ece6b403a05e7e83fb08a6a4a97aa22",
       "targets": [
         "NintendoGameMusicViewer"
       ],
@@ -1991,7 +2018,7 @@
     },
     {
       "path": "src/visualizer/Corrscope.cpp",
-      "SHA256": "57bf990546e188ef82d37349c7f98c4df16f6247c7f9c38156e7db6684607232",
+      "SHA256": "9d429cf121660818ca8ae991389632bb3dd6b4ff2b5aebc04eb77948fce8e7bb",
       "targets": [
         "viewer_core"
       ],
@@ -2000,7 +2027,7 @@
     },
     {
       "path": "src/visualizer/Envelope.cpp",
-      "SHA256": "430c07b6be33cb8c7479a37babb617cac51627dc3cfc85a829859de50817c8c8",
+      "SHA256": "474ba114d48a5f92439c36fade6d98950205e918cd1fb1223dd17cf1c67ac0cd",
       "targets": [
         "viewer_core"
       ],

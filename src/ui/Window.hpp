@@ -20,6 +20,10 @@ namespace ngmv {
 class Window {
     HWND hwnd_ = nullptr;
     HWND aboutWindow_ = nullptr;
+    HWND tracksWindow_ = nullptr;
+    std::wstring tracksCache_;
+    void updateTrackPicker(bool force=false);
+    void chooseTrackPicker();
     HWND spectrumChoiceWindow_ = nullptr;
     HWND hiddenChannelsWindow_ = nullptr;
     std::vector<std::string> hiddenChannelKeys_;

@@ -4,5 +4,6 @@
   "version": "0.11.1",
   "license": "BSD-2-Clause",
   "source_zip_sha256": "9c8ce8ad31ed8eff87b8b9341f4cdf3ae49639d349f6c1fe35ae6a33de3f3488",
-  "integration": "C++ translation of CorrelationTrigger default preset, get_period and LogFreqSpectrum; native renderer/live history adapter; Python source retained for reference and differential tests"
+  "integration": "C++ translation of CorrelationTrigger default preset, get_period and LogFreqSpectrum; native renderer/live history adapter; Python source retained for reference and differential tests",
+  "pitch_colors": "renderer.py gen_circular_cmap/freq_to_color plus generate/__init__.py spectral_colors translated in CorrscopeColor.hpp; original N=256 gamma=1 LUT and get_period frequency estimation; recording-only, no audio processing."
 }

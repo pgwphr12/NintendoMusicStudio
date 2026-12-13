@@ -1,4 +1,5 @@
 #include "UiLanguage.hpp"
+#include "ToolTheme.hpp"
 #include <map>
 #include <atomic>
 #include <commctrl.h>
@@ -11,6 +12,9 @@ void watch(HWND h){SetWindowSubclass(h,captionLife,0x4e4d534c,0);}
 using Pair=std::pair<std::wstring_view,std::wstring_view>;
 const Pair words[]={
 {L"닫기",L"Close"},
+{L"트랙 선택",L"Select track"},
+{L"선택한 곡 재생",L"Play selected track"},
+{L"번호 또는 이름으로 검색",L"Search by number or name"},
 {L"플레이어 정보 · 지원 범위",L"About · Supported formats"},
 {L"음악을 불러오는 중…",L"Loading music…"},
 {L"다음 음악을 불러오는 중…",L"Loading next song…"},
@@ -119,6 +123,12 @@ const Pair words[]={
 {L"선 굵기 (1–8)",L"Line width (1–8)"},
 {L"색상 선택",L"Choose color"},
 {L"파형 좌우 끝 맞춤",L"Fit waveforms to screen edges"},
+{L"전체 채널 음높이 색상",L"Pitch colors for all channels"},
+{L"파형 색상 방식",L"Waveform color mode"},
+{L"전체 설정 따름",L"Follow global setting"},
+{L"고정 색상",L"Fixed color"},
+{L"음높이 색상 (Corrscope)",L"Pitch colors (Corrscope)"},
+{L"선택한 방식을 전체 채널에 적용",L"Apply this mode to all channels"},
 {L"전체 배경색",L"Overall background"},
 {L"파형 칸 스타일",L"Lane background"},
 {L"칸 색상 (단색)",L"Lane color (solid)"},
@@ -184,8 +194,8 @@ const Pair suffixes[]={
 bool uiEnglish(){return english.load();}
 std::wstring translateUi(std::wstring_view source){
  if(!uiEnglish())return std::wstring(source);
- if(source.find(L"Nintendo Music Studio 1.6.5\r\n\r\n")==0){
-  std::wstring about=L"Nintendo Music Studio 1.6.5\r\n\r\nMusic playback, waveforms/spectra, channel volume/mute and folder playback.\r\n\r\nNSF/NSFE, SPC, GBS, GSF, 2SF, USF, BCSTM/BCWAV, BRSTM/BNS, ADX, VGM/VGZ.\r\nAudio: MP3, WAV, OGG (Vorbis), FLAC. MIDI: MID/MIDI, format 0/1, SF2/DLS or Windows MIDI output.\r\nWii/GameCube: supported stream files; disc/ROM music extraction is not supported.\r\nNES ROM: verified Super Mario Bros. NROM32 programs. GBA ROM: verified Super Mario Advance 1-4 revisions; not universal ROM support.\r\n\r\nF6 Waveform/Spectrum, F7 Spectrum style, F9 Recording view, F12 Remote, F8 MIDI bank.\r\nThe remote includes legacy waveform and Corrscope waveform options.\r\n\r\nProgram/component terms: LICENSE-REVIEW.md and licenses/. Music rights are separate from software licenses.\r\nThis modeless window does not block playback or channel controls.\r\n";
+ if(source.find(L"Nintendo Music Studio 1.6.6\r\n\r\n")==0){
+  std::wstring about=L"Nintendo Music Studio 1.6.6\r\n\r\nMusic playback, waveforms/spectra, channel volume/mute and folder playback.\r\n\r\nNSF/NSFE, SPC, GBS, GSF, 2SF, USF, BCSTM/BCWAV, BRSTM/BNS, ADX, VGM/VGZ.\r\nAudio: MP3, WAV, OGG (Vorbis), FLAC. MIDI: MID/MIDI, format 0/1, SF2/DLS or Windows MIDI output.\r\nWii/GameCube: supported stream files; disc/ROM music extraction is not supported.\r\nNES ROM: verified Super Mario Bros. NROM32 programs. GBA ROM: verified Super Mario Advance 1-4 revisions; not universal ROM support.\r\n\r\nF6 Waveform/Spectrum, F7 Spectrum style, F9 Recording view, F12 Remote, F8 MIDI bank.\r\nThe remote includes legacy waveform and Corrscope waveform options.\r\n\r\nProgram/component terms: LICENSE-REVIEW.md and licenses/. Music rights are separate from software licenses.\r\nThis modeless window does not block playback or channel controls.\r\n";
   auto licenses=source.find(L"Embedded component notices / licenses:");if(licenses!=std::wstring_view::npos)about+=source.substr(licenses);return about;
  }
  for(auto &item:words)if(source==item.first)return std::wstring(item.second);
@@ -201,6 +211,7 @@ BOOL setUiText(HWND h,const wchar_t* source){if(!h)return FALSE;if(!captions.cou
 BOOL setUiDlgText(HWND h,int id,const wchar_t* source){return setUiText(GetDlgItem(h,id),source);}
 void setUiLanguage(bool value){english=value;for(auto it=captions.begin();it!=captions.end();){if(!IsWindow(it->first)){it=captions.erase(it);continue;}if(!editable(it->first))SetWindowTextW(it->first,translateUi(it->second).c_str());++it;}}
 void rememberUiTree(HWND h){
+ wchar_t cls[64]{};GetClassNameW(h,cls,64);if(wcsstr(cls,L"NintendoMusicStudio")==cls&&wcscmp(cls,L"NintendoMusicStudioWindow"))tooltheme::apply(h);
  auto remember=[](HWND child){if(editable(child))return;if(!captions.count(child)){watch(child);int n=GetWindowTextLengthW(child);std::wstring text(size_t(n)+1,L'\0');GetWindowTextW(child,text.data(),n+1);text.resize(size_t(n));captions[child]=text;}SetWindowTextW(child,translateUi(captions[child]).c_str());};
  captions.erase(h);remember(h);EnumChildWindows(h,[](HWND child,LPARAM fn)->BOOL{(*reinterpret_cast<decltype(remember)*>(fn))(child);return TRUE;},reinterpret_cast<LPARAM>(&remember));
 }

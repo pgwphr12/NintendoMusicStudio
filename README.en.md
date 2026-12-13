@@ -1,4 +1,27 @@
-# Nintendo Music Studio 1.6.5
+# Nintendo Music Studio 1.6.6
+
+### Tool windows and track picker
+
+Remote, EQ, recording customization, spectrum choices, hidden channels, export
+and About share a dark/mint style. MIDI and sample-rate menus are also themed.
+Windows file/color/font pickers remain system dialogs; high-contrast mode keeps
+system controls. Tracks opens a searchable list with a right-side scrollbar,
+mouse wheel support, and double-click/Enter/Play selection using original track
+indices. Long names can scroll horizontally; empty results disable Play.
+
+
+## 1.6.6 — Corrscope pitch colors
+
+In Recording view, open Remote (F12) → Customize recording, select a channel,
+choose Pitch colors (Corrscope), then Apply. Apply this mode to all channels
+copies only the color mode and keeps saved names and fixed colors. The global
+checkbox also enables/disables all channels. Silence falls back to the saved
+fixed color (white by default); muted channels stay gray. Label colors stay fixed.
+Default left labels now start 4px from the waveform left edge. Normal view,
+waveform geometry, audio and WAV exports remain unchanged. Fixed colors remain
+the default. Based on Corrscope 0.11.1's BSD-2-Clause 12-note palette and 256-entry
+circular colormap. Complex/noisy audio may not have one unambiguous note.
+
 
 Fit waveforms to screen edges is now enabled by default in recording customization. Outer-column waves reach both canvas edges even with previously saved horizontal margins; label positions and interior column gaps remain unchanged. Disable it to honor the lane margins. Verified both endpoint pixels with saved margin32 at1920x1080 and2560x1440. Version1.6.5 remains unchanged.
 

@@ -1,5 +1,6 @@
 #include "Window.hpp"
 #include "ToolLayout.hpp"
+#include "ToolTheme.hpp"
 #include "UiLanguage.hpp"
 #include "audio/StemExport.hpp"
 #include "app/WindowsIntegration.hpp"
@@ -21,7 +22,7 @@ static HWND control(HWND owner,const wchar_t* cls,const wchar_t* label,DWORD sty
 }
 static void paintToolClient(HWND h,HDC dc,bool children){
  static thread_local bool printing=false;
- RECT r{};GetClientRect(h,&r);FillRect(dc,&r,GetSysColorBrush(COLOR_BTNFACE));
+ RECT r{};GetClientRect(h,&r);FillRect(dc,&r,tooltheme::highContrast()?GetSysColorBrush(COLOR_BTNFACE):tooltheme::resources().bg);
  if(printing||!children)return;printing=true;
  struct Context{HWND parent;HDC dc;};Context context{h,dc};
  EnumChildWindows(h,[](HWND child,LPARAM data)->BOOL{

@@ -118,9 +118,10 @@ CorrscopeTrigger::Result CorrscopeTrigger::process(const std::vector<float>& sou
  ++framesSinceSpectrum_;return {trigger,period,alignedMean};
 }
 struct CorrscopeWorker::State {
- struct Job {std::vector<std::vector<float>> samples;std::vector<size_t> windows;uint64_t mask=0,epoch=0;double seconds=0;};
+ struct Job {std::vector<std::vector<float>> samples;std::vector<size_t> windows;uint64_t mask=0,epoch=0;double seconds=0;bool renderWaves=true;};
  std::mutex mutex;std::condition_variable condition;bool stop=false,pending=false;uint64_t epoch=0,completed=0;Job job;
  std::vector<std::vector<EnvelopePoint>> ready;
+ std::vector<double> frequencies;
  // Persistent bounded channel workers; one trigger is owned by one job lane.
  // This improves result cadence without interpolating or modifying its shape.
  std::mutex poolMutex;std::condition_variable poolReady,poolDone;bool poolStop=false;unsigned generation=0,remaining=0;
@@ -140,25 +141,36 @@ struct CorrscopeWorker::State {
   for(;;){Job j;{std::unique_lock<std::mutex> l(mutex);condition.wait(l,[&]{return stop||pending;});if(stop)return;j=std::move(job);pending=false;}
    if(current!=j.epoch){triggers.clear();current=j.epoch;cursor=0;previous=j.seconds;}
    cursor+=std::max(0,rounded(std::clamp(j.seconds-previous,0.,1.)*48000));previous=j.seconds;
-   while(triggers.size()<j.samples.size())triggers.emplace_back();std::vector<std::vector<EnvelopePoint>> output(j.samples.size());
+   while(triggers.size()<j.samples.size())triggers.emplace_back();std::vector<std::vector<EnvelopePoint>> output(j.samples.size());std::vector<double> pitches(j.samples.size());
    parallel(std::min(size_t(64),j.samples.size()),[&](size_t c){if(!(j.mask&(uint64_t(1)<<c)))return;
     const auto &s=j.samples[c];size_t w=c<j.windows.size()?std::min(j.windows[c],s.size()):0;if(!w)return;
     int64_t pos=cursor+int64_t(s.size())-int64_t(std::max(w/2+480,size_t(1440)));
-    auto result=triggers[c].process(s,cursor,pos);int64_t at=result.sample-cursor-int64_t(w/2);at=std::clamp(at,int64_t(0),int64_t(s.size()-w));
+    if(!j.renderWaves){
+     // Same mean removal/get_period as upstream, without the unused trigger
+     // correlation/line generation when another waveform mode is displayed.
+     const size_t end=std::min(s.size(),size_t(std::max(int64_t(0),pos-cursor+1440)));
+     const size_t begin=end>2880?end-2880:0;
+     std::vector<float> data(s.begin()+begin,s.begin()+end);double mean=0;for(float v:data)mean+=v;
+     mean/=double(std::max(size_t(1),data.size()));for(auto&v:data)v-=float(mean);
+     int period=data.empty()?0:periodOf(data,48000);if(period>0)pitches[c]=48000./period;return;
+    }
+    auto result=triggers[c].process(s,cursor,pos);if(result.period>0)pitches[c]=48000./result.period;
+    int64_t at=result.sample-cursor-int64_t(w/2);at=std::clamp(at,int64_t(0),int64_t(s.size()-w));
     // The trigger is upstream corrscope; the line is drawn by the host UI.
     const size_t columns=w;auto &line=output[c];line.resize(columns);
     for(size_t x=0;x<columns;++x){double p=double(at)+(columns>1?double(x)*(w-1)/(columns-1):0.);size_t a=size_t(p),b=std::min(a+1,s.size()-1);float value=s[a]+float(p-a)*(s[b]-s[a]);line[x]={value,value,value};}
    });
-   {std::lock_guard<std::mutex> l(mutex);if(current==epoch){ready=std::move(output);++completed;}}
+   {std::lock_guard<std::mutex> l(mutex);if(current==epoch){ready=std::move(output);frequencies=std::move(pitches);++completed;}}
   }
  }
 };
 CorrscopeWorker::CorrscopeWorker():state_(std::make_unique<State>()){}
 CorrscopeWorker::~CorrscopeWorker()=default;
 uint64_t CorrscopeWorker::completed(){std::lock_guard<std::mutex> l(state_->mutex);return state_->completed;}
-void CorrscopeWorker::reset(){std::lock_guard<std::mutex> l(state_->mutex);++state_->epoch;state_->completed=0;state_->pending=false;state_->ready.clear();}
-void CorrscopeWorker::submit(const std::vector<std::vector<float>>& samples,const std::vector<size_t>& windows,uint64_t mask,double seconds){
- std::lock_guard<std::mutex> l(state_->mutex);state_->job={samples,windows,mask,state_->epoch,seconds};state_->pending=true;state_->condition.notify_one();
+void CorrscopeWorker::reset(){std::lock_guard<std::mutex> l(state_->mutex);++state_->epoch;state_->completed=0;state_->pending=false;state_->ready.clear();state_->frequencies.clear();}
+void CorrscopeWorker::submit(const std::vector<std::vector<float>>& samples,const std::vector<size_t>& windows,uint64_t mask,double seconds,bool renderWaves){
+ std::lock_guard<std::mutex> l(state_->mutex);state_->job={samples,windows,mask,state_->epoch,seconds,renderWaves};state_->pending=true;state_->condition.notify_one();
 }
 std::vector<std::vector<EnvelopePoint>> CorrscopeWorker::result(){std::lock_guard<std::mutex> l(state_->mutex);return state_->ready;}
+CorrscopeWorker::Frame CorrscopeWorker::frame(){std::lock_guard<std::mutex> l(state_->mutex);return {state_->ready,state_->frequencies};}
 }

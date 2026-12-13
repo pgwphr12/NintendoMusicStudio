@@ -2,12 +2,14 @@
 #include "Window.hpp"
 #include "app/Updates.hpp"
 #include "ToolLayout.hpp"
+#include "ToolTheme.hpp"
 #include "UiLanguage.hpp"
 #include "ChannelLayout.hpp"
 #include "formats/Midi.hpp"
 #include "formats/MidiDevice.hpp"
 #include "app/WindowsIntegration.hpp"
 #include "visualizer/Envelope.hpp"
+#include "visualizer/CorrscopeColor.hpp"
 #include <algorithm>
 #include <chrono>
 #include <cmath>
@@ -187,7 +189,7 @@ void Window::showAbout() {
             auto font = GetStockObject(DEFAULT_GUI_FONT);
             HWND body = CreateWindowExW(
                 WS_EX_CLIENTEDGE, L"EDIT",
-                L"Nintendo Music Studio 1.6.5\r\n\r\n재생 · 파형/스펙트럼 · 채널 음량/음소거 · 폴더 "
+                L"Nintendo Music Studio 1.6.6\r\n\r\n재생 · 파형/스펙트럼 · 채널 음량/음소거 · 폴더 "
                 L"재생\r\n\r\n"
                 L"NSF/NSFE · SPC · GBS · GSF · 2SF · USF · BCSTM/BCWAV · BRSTM/BNS · ADX · VGM/VGZ\r\n"
                 L"Wii/GameCube: 검증된 BRSTM/BNS/ADX 스트림 파일만. 디스크 이미지/ROM 음악 추출은 미지원\r\n"
@@ -318,7 +320,7 @@ bool Window::open(const std::filesystem::path &p) {
         virtualMidiLoaded_.clear();virtualMidiPending_.clear();virtualMidiFailed_.clear();virtualMidiError_.clear();
         loadChannelWaveformZooms();
         setUiText(hwnd_,
-                       (L"Nintendo Music Studio · 1.6.5 — " + file_.filename().wstring()).c_str());
+                       (L"Nintendo Music Studio · 1.6.6 — " + file_.filename().wstring()).c_str());
         playlist_ = std::move(playlist);
         // Opening any supported music file, including a dropped stream, starts playback.
         player_.play();
@@ -352,7 +354,7 @@ void Window::selectFolder(size_t index, bool play) {
     playlist_.current = index;
     file_ = path;
     loadChannelWaveformZooms();
-    setUiText(hwnd_, (L"Nintendo Music Studio · 1.6.5 — " + file_.filename().wstring()).c_str());
+    setUiText(hwnd_, (L"Nintendo Music Studio · 1.6.6 — " + file_.filename().wstring()).c_str());
 
     drag_ = -1;
     message_.clear();
@@ -397,42 +399,6 @@ void Window::openDialog() {
     if (GetOpenFileNameW(&d))
         open(path);
 }
-void Window::tracksMenu() {
-    if (!player_.loaded())
-        return;
-    auto menu = CreatePopupMenu();
-    int index = 0;
-    if (playlist_.active()) {
-        for (const auto &path : playlist_.files) {
-            auto title = path.stem().wstring();
-            AppendMenuW(menu, MF_STRING | (size_t(index) == playlist_.current ? MF_CHECKED : 0),
-                        1000 + index, title.c_str());
-            ++index;
-        }
-    } else
-        for (const auto &t : player_.tracks()) {
-            std::wstring title =
-                std::to_wstring(index + 1) + L"  " +
-                (t.title.empty() ? L"Track " + std::to_wstring(index + 1) : wide(t.title));
-            AppendMenuW(menu, MF_STRING | (index == player_.track() ? MF_CHECKED : 0), 1000 + index,
-                        title.c_str());
-            index++;
-        }
-    POINT p;
-    GetCursorPos(&p);
-    auto chosen = TrackPopupMenu(menu, TPM_RETURNCMD | TPM_NONOTIFY, p.x, p.y, 0, hwnd_, nullptr);
-    DestroyMenu(menu);
-    if (chosen >= 1000) {
-        if (playlist_.active())
-            selectFolder(chosen - 1000, true);
-        else{
-            player_.select(chosen - 1000);
-            resetSpectrum();
-            otherWaveforms_.clear();waveformTrackers_.clear();corrscopeScales_.clear();if(corrscopeWorker_)corrscopeWorker_->reset();waveformTransitions_.clear();waveformPaintTime_={};waveformTail_.clear();
-            refreshHiddenChannels();
-        }
-    }
-}
 void Window::soundFontMenu() {
     if(changing_)return;
     auto menu=CreatePopupMenu();auto old=midiSoundFont();bool oldDevice=midiDeviceOutput(),oldLocalSearch=midiLocalBankSearch(),committed=false,imported=false;
@@ -444,7 +410,7 @@ void Window::soundFontMenu() {
     AppendMenuW(menu,MF_SEPARATOR,0,nullptr);
     AppendMenuW(menu,MF_STRING|(oldDevice&&old.empty()?MF_CHECKED:0),4,translateUi(L"외부 MIDI 직접 출력 · 파형 없음").c_str());
     AppendMenuW(menu,MF_STRING|(midiLocalBankSearch()?MF_CHECKED:0),7,translateUi(L"같은 폴더 음색 자동 탐색").c_str());
-    POINT point;GetCursorPos(&point);auto choice=TrackPopupMenu(menu,TPM_RETURNCMD,point.x,point.y,0,hwnd_,nullptr);DestroyMenu(menu);if(!choice)return;
+    POINT point;GetCursorPos(&point);auto choice=tooltheme::popup(menu,TPM_RETURNCMD,point.x,point.y,0,hwnd_,nullptr);DestroyMenu(menu);if(!choice)return;
     if(choice==7){midiLocalBankSearch(!oldLocalSearch);if(player_.loaded()&&!player_.tracks().empty()&&player_.tracks()[0].system=="MIDI"&&!open(file_))midiLocalBankSearch(oldLocalSearch);savePreferences();return;}
     if(choice==6){followVirtualMidi_=!followVirtualMidi_;virtualMidiLoaded_.clear();virtualMidiPending_.clear();virtualMidiFailed_.clear();if(preferencesEnabled_)preferences_.values["followVirtualMidi"]=followVirtualMidi_?1:0;return;}
     std::filesystem::path selected;
@@ -453,7 +419,7 @@ void Window::soundFontMenu() {
             auto fonts=virtualMidiFontsToImport();size_t index=0;
             if(fonts.size()>1){
                 auto list=CreatePopupMenu();for(size_t i=0;i<fonts.size();i++)AppendMenuW(list,MF_STRING,100+i,fonts[i].filename().c_str());
-                POINT at;GetCursorPos(&at);auto item=TrackPopupMenu(list,TPM_RETURNCMD,at.x,at.y,0,hwnd_,nullptr);DestroyMenu(list);if(item<100||item>=100+fonts.size())return;index=item-100;
+                POINT at;GetCursorPos(&at);auto item=tooltheme::popup(list,TPM_RETURNCMD,at.x,at.y,0,hwnd_,nullptr);DestroyMenu(list);if(item<100||item>=100+fonts.size())return;index=item-100;
             }
             selected=fonts[index];choice=2;imported=true;
         }catch(const std::exception&e){report(e);return;}
@@ -523,7 +489,7 @@ void Window::rateMenu() {
                     (std::to_wstring(rates[i]) + L" Hz").c_str());
     POINT p;
     GetCursorPos(&p);
-    auto n = TrackPopupMenu(menu, TPM_RETURNCMD, p.x, p.y, 0, hwnd_, nullptr);
+    auto n = tooltheme::popup(menu, TPM_RETURNCMD, p.x, p.y, 0, hwnd_, nullptr);
     DestroyMenu(menu);
     if (n >= 1 && n <= 6)
         player_.rate(rates[n - 1]);
@@ -668,7 +634,7 @@ void Window::paint(HDC dc, int width, int height) {
         button(dc, L"−", 642, 205, 70);
         button(dc, L"+", 722, 205, 70);
         button(dc, L"1.00", 802, 205, 80);
-        button(dc, player_.usesLocalMidiBank()?L"같은 폴더 음색":midiDeviceOutput()&&midiSoundFont().empty()?L"외부 MIDI (F8)":followVirtualMidi_&&virtualMidiSeen_?L"VMS 음색 자동 (F8)":midiSoundFont().empty()?L"Windows 기본 (F8)":L"MIDI SF2/DLS (F8)", 1435, 1028, 230,false,true);
+        button(dc, player_.usesLocalMidiBank()?L"MIDI · Local ▾ (F8)":midiDeviceOutput()&&midiSoundFont().empty()?L"MIDI · Device ▾ (F8)":followVirtualMidi_&&virtualMidiSeen_?L"MIDI · VMS ▾ (F8)":midiSoundFont().empty()?L"MIDI · Windows ▾ (F8)":L"MIDI · SF2/DLS ▾ (F8)", 1435, 1028, 230,false,true);
         button(dc, player_.reverb() ? L"반향 켜짐" : L"반향 꺼짐", 1240, 1028, 180,
                player_.reverb());
         button(dc, speedStep_ == 1 ? L"단위 0.01" : L"단위 0.10", 917, 205, 200);
@@ -702,12 +668,14 @@ void Window::paint(HDC dc, int width, int height) {
     if(player_.loaded()&&(tailSizeChanged||player_.playing()))waveformTail_.replace(player_.waveforms(historyFrames,waveMask));
     else waveformTail_.drain(waveElapsed,InternalRate);
     const auto&waves=waveformTail_.values();
-    std::vector<std::vector<EnvelopePoint>> corrLines;
-    if(corrscopeWaveform_){
+    CorrscopeWorker::Frame corrFrame;
+    uint64_t pitchMask=0;
+    if(recording_)for(auto c:visible)if(c<64&&recordingStyle_.colorByPitch(recordingChannelKey(c)))pitchMask|=uint64_t(1)<<c;
+    if(corrscopeWaveform_||pitchMask){
         if(!corrscopeWorker_)corrscopeWorker_=std::make_unique<CorrscopeWorker>();
         std::vector<size_t> widths(waves.size());for(size_t c=0;c<widths.size();++c)widths[c]=size_t(waveformSamplesForChannel(c));
-        corrLines=corrscopeWorker_->result();
-        corrscopeWorker_->submit(waves,widths,waveMask,std::chrono::duration<double>(waveNow.time_since_epoch()).count());
+        corrFrame=corrscopeWorker_->frame();
+        corrscopeWorker_->submit(waves,widths,corrscopeWaveform_?waveMask:pitchMask,std::chrono::duration<double>(waveNow.time_since_epoch()).count(),corrscopeWaveform_);
     }
     otherWaveforms_.resize(waves.size());waveformTrackers_.resize(waves.size());corrscopeScales_.resize(waves.size());
     waveformTransitions_.resize(waves.size());
@@ -737,7 +705,8 @@ void Window::paint(HDC dc, int width, int height) {
         COLORREF color = states[c].mute ? RGB(96, 103, 119) : recording_?COLORREF(styleChannel.wave>=0?styleChannel.wave:RGB(255,255,255)):colors[c % 8];
         if(recording_&&recordingStyle_.showNames){
             const auto label=styleChannel.name.empty()?channelLabel(channels[c].name,true):styleChannel.name;
-            const int w=std::max(1,cell.width-44),h=std::max(1,std::min(std::max(30,recordingStyle_.fontSize+8),lane-4));
+            const int labelLeft=recordingStyle_.edgeToEdge&&cell.x==recordingStyle_.cell(0,count).x?0:cell.x;
+            const int w=std::max(1,cell.width+cell.x-labelLeft-8),h=std::max(1,std::min(std::max(30,recordingStyle_.fontSize+8),lane-4));
             int size=recordingStyle_.fontSize?recordingStyle_.fontSize:cell.compact?13:std::min(cell.split?20:24,lane/4);const bool bold=recordingStyle_.bold;
             SIZE extent{};
             for(;size>1;--size){auto font=SelectObject(dc,drawing.font(size,bold,recordingStyle_.face));GetTextExtentPoint32W(dc,label.c_str(),int(label.size()),&extent);SelectObject(dc,font);if(extent.cx<=w&&extent.cy<=h)break;}
@@ -749,7 +718,7 @@ void Window::paint(HDC dc, int width, int height) {
             // For centered/right text use a tight box; never ellipsize it because
             // the fitted font already measured the complete user label.
             int box=std::max(1,std::min(cell.width,int(extent.cx)+4));
-            lx=std::clamp((position%3==0?cell.labelX():position%3==1?cell.x+(cell.width-box)/2:cell.x+cell.width-box-22)+recordingStyle_.labelX,cell.x,std::max(cell.x,cell.x+cell.width-box));
+            lx=std::clamp((position%3==0?labelLeft+4:position%3==1?cell.x+(cell.width-box)/2:cell.x+cell.width-box-22)+recordingStyle_.labelX,labelLeft,std::max(labelLeft,cell.x+cell.width-box));
             ly=std::clamp(ly+recordingStyle_.labelY,y,std::max(y,y+lane-gap-h));
             overlayText_.push_back({label,lx,ly,box,h,size,styleChannel.label>=0?COLORREF(styleChannel.label):color,bold});
         }
@@ -812,7 +781,7 @@ void Window::paint(HDC dc, int width, int height) {
         auto offset = otherWaveform_||legacyWaveformMotion_||corrscopeWaveform_ ? -1. : waveformTrackers_[c].locate(waves[c], channelWindowSamples);
         auto env = otherWaveform_ ? otherWaveforms_[c].render(waves[c],size_t(x1-x0),channelWindowSamples,waveElapsed) : legacyWaveformMotion_ ? legacyEnvelope(waves[c], size_t(x1-x0), channelWindowSamples) : envelope(waves[c], size_t(x1 - x0), channelWindowSamples, &scale, offset);
         if(corrscopeWaveform_){
-            std::vector<float> samples;if(c<corrLines.size()){samples.reserve(corrLines[c].size());for(auto point:corrLines[c])samples.push_back(point.center);}
+            std::vector<float> samples;if(c<corrFrame.waves.size()){samples.reserve(corrFrame.waves[c].size());for(auto point:corrFrame.waves[c])samples.push_back(point.center);}
             env=envelope(samples,size_t(x1-x0),samples.size());
         }
         // A sliding-window mean makes a steady bass note bob. Use the same
@@ -829,6 +798,8 @@ void Window::paint(HDC dc, int width, int height) {
         // Corrscope displays the original result directly; no standard-mode
         // temporal morphing. Both are painted by the monitor refresh pacer.
         if(!otherWaveform_&&!legacyWaveformMotion_&&!corrscopeWaveform_)waveformTransitions_[c].apply(env,waveElapsed,player_.playing()||waveformTail_.active());
+        if(recording_&&!states[c].mute&&recordingStyle_.colorByPitch(recordingChannelKey(c))&&c<corrFrame.frequencies.size())
+            color=COLORREF(corrscopePitchColor(corrFrame.frequencies[c],uint32_t(color)));
         int previous = center;
         for (size_t x = 0; x < env.size(); x++) {
             auto point = env[x];
@@ -1740,7 +1711,7 @@ int Window::run(HINSTANCE instance, const std::filesystem::path &initial,
     RegisterClassW(&wc);
     RECT r{0, 0, width, height};
     AdjustWindowRect(&r, WS_OVERLAPPEDWINDOW, FALSE);
-    hwnd_ = CreateWindowW(wc.lpszClassName, L"Nintendo Music Studio · 1.6.5", WS_OVERLAPPEDWINDOW,
+    hwnd_ = CreateWindowW(wc.lpszClassName, L"Nintendo Music Studio · 1.6.6", WS_OVERLAPPEDWINDOW,
                           screenshot.empty() ? CW_USEDEFAULT : -20000,
                           screenshot.empty() ? CW_USEDEFAULT : -20000, r.right - r.left,
                           r.bottom - r.top, nullptr, nullptr, instance, this);
@@ -1798,8 +1769,13 @@ int Window::run(HINSTANCE instance, const std::filesystem::path &initial,
         // Fault-injection only in explicitly isolated snapshot tests: verify
         // transport still advances with no idle timer delivery at all.
         if(dropPlaybackTimer && msg.hwnd==hwnd_ && msg.message==WM_TIMER && msg.wParam==1)continue;
+        if(tracksWindow_&&(msg.hwnd==tracksWindow_||IsChild(tracksWindow_,msg.hwnd))){
+            if(msg.message==WM_KEYDOWN&&msg.wParam==VK_RETURN){chooseTrackPicker();continue;}
+            if(msg.message==WM_KEYDOWN&&msg.wParam==VK_ESCAPE){ShowWindow(tracksWindow_,SW_HIDE);continue;}
+            if(IsDialogMessageW(tracksWindow_,&msg))continue;
+        }
         auto toolHasMessage=[&](HWND tool){return tool&&(msg.hwnd==tool||IsChild(tool,msg.hwnd));};
-        if(msg.message==WM_KEYDOWN&&msg.wParam==VK_F12&&(toolHasMessage(remoteWindow_)||toolHasMessage(equalizerWindow_)||toolHasMessage(spectrumChoiceWindow_)||toolHasMessage(hiddenChannelsWindow_)||toolHasMessage(aboutWindow_))){
+        if(msg.message==WM_KEYDOWN&&msg.wParam==VK_F12&&(toolHasMessage(remoteWindow_)||toolHasMessage(equalizerWindow_)||toolHasMessage(spectrumChoiceWindow_)||toolHasMessage(hiddenChannelsWindow_)||toolHasMessage(aboutWindow_)||toolHasMessage(tracksWindow_))){
             PostMessageW(hwnd_,WM_KEYDOWN,VK_F12,msg.lParam);continue;
         }
         if(remoteWindow_&&(msg.hwnd==remoteWindow_||IsChild(remoteWindow_,msg.hwnd))){
