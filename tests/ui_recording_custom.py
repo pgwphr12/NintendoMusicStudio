@@ -2,6 +2,7 @@ from pathlib import Path
 import ctypes as C
 from ctypes import wintypes as W
 import os,subprocess,sys,time,wave,struct,math,json
+from recording_file_dialog import choose
 exe=Path(sys.argv[1]).resolve();out=Path(sys.argv[2]).resolve();out.mkdir(parents=True,exist_ok=True)
 audio=out/'fixture.vgm';data=bytearray(0x100);data[:4]=b'Vgm '
 struct.pack_into('<I',data,8,0x150);struct.pack_into('<I',data,0x0c,3579545);struct.pack_into('<I',data,0x34,0xcc)
@@ -10,6 +11,8 @@ data.extend([0x50,0x9f,0x62,0x50,0x90,0x62,0x66]);struct.pack_into('<I',data,4,l
 struct.pack_into('<I',data,0x18,2205);struct.pack_into('<I',data,0x1c,loop-0x1c);struct.pack_into('<I',data,0x20,1470);audio.write_bytes(data)
 second=bytearray(data[:-1]);second.extend([0x61,0x44,0xac,0x66]);struct.pack_into('<I',second,4,len(second)-4);struct.pack_into('<I',second,0x18,46305);struct.pack_into('<I',second,0x20,45570);(out/'fixture2.vgm').write_bytes(second)
 settings=out/'settings.ini';settings.write_text('controlsRevision=1415\nrecording=0\nautoplay=1\nrepeat=1\nreverb=0\nuiLanguage=0\n')
+legacy=out/'settings.ini.recording';legacy.write_text('version=1\nbackground=12345\nlaneBorders=1\n')
+profile=out/'appearance.nmsrecording'
 u=C.WinDLL('user32',use_last_error=True);CB=C.WINFUNCTYPE(W.BOOL,W.HWND,W.LPARAM)
 u.GetWindowThreadProcessId.argtypes=[W.HWND,C.POINTER(W.DWORD)];u.GetClassNameW.argtypes=[W.HWND,W.LPWSTR,C.c_int]
 u.GetDlgItem.argtypes=[W.HWND,C.c_int];u.GetDlgItem.restype=W.HWND;u.GetClientRect.argtypes=[W.HWND,C.POINTER(W.RECT)]
@@ -74,6 +77,12 @@ for session in range(2):
   capture(main,'normal-before'+str(session))
   before=[state(3),state(17),state(19,0),state(2)]
   press(remote,2128);custom=wait(lambda:find(p.pid,'NintendoMusicStudioRecordingStyle'));check_work_area(custom)
+  assert not send(u.GetDlgItem(custom,2834),0xf0) and text(u.GetDlgItem(custom,2807))=='','Appearance was automatically restored'
+  if session==1:
+   choose(u,send,find,wait,p.pid,custom,2835,profile)
+   wait(lambda:send(u.GetDlgItem(custom,2834),0xf0)==1)
+  if session==0:
+   press(custom,2834)
   assert text(u.GetDlgItem(custom,2801))
   if session==0:
    edit(custom,2802,'리드 [A] 🎵');edit(custom,2803,'#00FF33');edit(custom,2805,'#FFC000');edit(custom,2807,'#15365A');edit(custom,2809,'Consolas');edit(custom,2810,32);edit(custom,2813,5)
@@ -100,10 +109,20 @@ for session in range(2):
   send(main,0x100,0x78);assert state(15);time.sleep(.2);capture(main,'recording'+str(session))
   assert pixels(out/('recording'+str(session)+'.bmp'),(0x15,0x36,0x5a))>100000,'Recording background missing'
   assert pixels(out/('recording'+str(session)+'.bmp'),(0,255,51))>500,'Channel wave color missing'
-  results.append({'session':session,'normalViewPixelIdentical':True,'backgroundAndWaveColorPresent':True,'audioStateUnchanged':True,'savedNameFontLayoutRestored':session==1})
+  border=(0x2d,0x4e,0x72)
+  assert pixels(out/('recording'+str(session)+'.bmp'),border)>2000,'Subtle outline missing with hidden lane background'
+  press(custom,2834);press(custom,2823);time.sleep(.15);capture(main,'borders-off'+str(session))
+  assert pixels(out/('borders-off'+str(session)+'.bmp'),border)==0,'Outline remains when disabled'
+  press(custom,2834);press(custom,2823)
+  if session==0:
+   choose(u,send,find,wait,p.pid,custom,2836,profile)
+   assert profile.is_file() and 'laneBorders=1' in profile.read_text()
+  assert legacy.read_text()=='version=1\nbackground=12345\nlaneBorders=1\n','Legacy automatic settings were overwritten'
+  results.append({'session':session,'normalViewPixelIdentical':True,'backgroundAndWaveColorPresent':True,'audioStateUnchanged':True,'savedNameFontLayoutRestored':session==1,'manualProfileLoaded':session==1,'autoRestoreDisabled':True,'legacyFileUntouched':True,'borderToggle':True})
   if session==1:
    press(custom,2824);assert text(u.GetDlgItem(custom,2802))=='' and text(u.GetDlgItem(custom,2803))==''
-   press(custom,2825);assert text(u.GetDlgItem(custom,2807))=='' and text(u.GetDlgItem(custom,2810))=='0';press(custom,2823)
+   press(custom,2825);assert text(u.GetDlgItem(custom,2807))=='' and text(u.GetDlgItem(custom,2810))=='0';assert not send(u.GetDlgItem(custom,2834),0xf0)
+   time.sleep(.15);capture(main,'defaults-restored');assert pixels(out/'defaults-restored.bmp',(0x15,0x36,0x5a))==0,'Restore did not apply immediately'
   send(main,0x113,2);assert p.wait(timeout=10)==0
  finally:
   if p.poll()is None:p.terminate();p.wait(timeout=5)

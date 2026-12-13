@@ -1,7 +1,7 @@
-﻿// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: GPL-3.0-or-later
 using System;using System.IO;using System.Linq;using System.Text;using System.Drawing;using System.Windows.Forms;using System.Diagnostics;using System.Reflection;using System.IO.Compression;using System.Security.Cryptography;using System.Collections.Generic;using System.Net;using System.Threading.Tasks;using Microsoft.Win32;using System.Web.Script.Serialization;using System.Runtime.InteropServices;
 internal static class Product {
- public const string Version="1.6.6",Name="Nintendo Music Studio",Repo="https://github.com/pgwphr12/NintendoMusicStudio";
+ public const string Version="1.6.6b",Name="Nintendo Music Studio",Repo="https://github.com/pgwphr12/NintendoMusicStudio";
  public static string Key=@"Software\Microsoft\Windows\CurrentVersion\Uninstall\NintendoMusicStudio";
  public static string Self{get{return Assembly.GetExecutingAssembly().Location;}}
  public static string DefaultDir{get{using(var k=Registry.CurrentUser.OpenSubKey(Key)){return k==null||String.IsNullOrWhiteSpace(k.GetValue("InstallLocation")as string)?Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Programs","Nintendo Music Studio"):(string)k.GetValue("InstallLocation");}}}

@@ -5,14 +5,15 @@ using namespace ngmv;
 static void check(bool ok,const char* why){if(!ok)throw std::runtime_error(why);}
 int wmain(int argc,wchar_t**argv){try{
  if(argc!=2)return 2;auto root=std::filesystem::path(argv[1]);std::filesystem::create_directories(root);
- RecordingStyle defaults;
+ RecordingStyle defaults;check(!defaults.laneBorders,"Legacy settings must keep borders off");
  check(defaults.marginX==0,"Default outer horizontal margin is not zero");
  for(size_t count:{size_t(1),size_t(8),size_t(9),size_t(32),size_t(64)})for(size_t i=0;i<count;++i){auto a=defaults.cell(i,count);check(a.x>=0&&a.x+a.width<=1920&&a.y>=0&&a.y+a.height<=1080,"Default layout outside canvas");}
 
- RecordingStyle s;s.face=L"맑은 고딕";s.fontSize=32;s.bold=false;s.background=RGB(10,30,60);s.laneStyle=1;s.laneBackground=RGB(99,22,11);s.columns=2;s.marginX=20;s.marginY=30;s.gapX=12;s.gapY=10;s.labelPosition=4;s.labelX=-7;s.labelY=9;s.lineWidth=5;s.showNames=false;
+ RecordingStyle s;s.laneBorders=true;s.face=L"맑은 고딕";s.fontSize=32;s.bold=false;s.background=RGB(10,30,60);s.laneStyle=1;s.laneBackground=RGB(99,22,11);s.columns=2;s.marginX=20;s.marginY=30;s.gapX=12;s.gapY=10;s.labelPosition=4;s.labelX=-7;s.labelY=9;s.lineWidth=5;s.showNames=false;
  s.channels["channel.a.0"]={L"리드 [A] 🎵",int(RGB(200,30,80)),int(RGB(255,240,100))};s.channels["channel.a.1"]={L"다른 채널",-1,-1};
  auto file=root/L"custom.ini";check(s.save(file),"Save failed");RecordingStyle loaded;loaded.load(file);
  check(loaded.face==s.face&&loaded.channels["channel.a.0"].name==s.channels["channel.a.0"].name,"Unicode did not round trip");
+ check(loaded.laneBorders,"Lane border setting lost on restart");
  check(loaded.laneStyle==1&&loaded.laneBackground==s.laneBackground,"Lane style lost");
  check(loaded.background==s.background&&loaded.lineWidth==5&&loaded.fontSize==32&&loaded.labelPosition==4&&!loaded.showNames&&!loaded.bold,"Global style lost");
  check(loaded.channels["channel.a.0"].wave==s.channels["channel.a.0"].wave&&loaded.channel("missing").wave==-1,"Channel colors leaked");

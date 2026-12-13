@@ -129,7 +129,12 @@ const Pair words[]={
 {L"고정 색상",L"Fixed color"},
 {L"음높이 색상 (Corrscope)",L"Pitch colors (Corrscope)"},
 {L"선택한 방식을 전체 채널에 적용",L"Apply this mode to all channels"},
-{L"전체 배경색",L"Overall background"},
+{L"전체 배경색",L"Background"},
+{L"파형 칸 테두리 표시",L"Show subtle lane borders"},
+{L"자동 저장되지 않습니다. 다시 쓰려면 설정을 파일로 저장하세요.",L"Not saved automatically. Save a file to reuse this appearance."},
+{L"파일 불러오기…",L"Load file…"},
+{L"파일로 저장…",L"Save to file…"},
+{L"기존 녹화뷰로 복원",L"Restore default recording view"},
 {L"파형 칸 스타일",L"Lane background"},
 {L"칸 색상 (단색)",L"Lane color (solid)"},
 {L"기존 교차 색상",L"Alternating colors"},
@@ -194,8 +199,8 @@ const Pair suffixes[]={
 bool uiEnglish(){return english.load();}
 std::wstring translateUi(std::wstring_view source){
  if(!uiEnglish())return std::wstring(source);
- if(source.find(L"Nintendo Music Studio 1.6.6\r\n\r\n")==0){
-  std::wstring about=L"Nintendo Music Studio 1.6.6\r\n\r\nMusic playback, waveforms/spectra, channel volume/mute and folder playback.\r\n\r\nNSF/NSFE, SPC, GBS, GSF, 2SF, USF, BCSTM/BCWAV, BRSTM/BNS, ADX, VGM/VGZ.\r\nAudio: MP3, WAV, OGG (Vorbis), FLAC. MIDI: MID/MIDI, format 0/1, SF2/DLS or Windows MIDI output.\r\nWii/GameCube: supported stream files; disc/ROM music extraction is not supported.\r\nNES ROM: verified Super Mario Bros. NROM32 programs. GBA ROM: verified Super Mario Advance 1-4 revisions; not universal ROM support.\r\n\r\nF6 Waveform/Spectrum, F7 Spectrum style, F9 Recording view, F12 Remote, F8 MIDI bank.\r\nThe remote includes legacy waveform and Corrscope waveform options.\r\n\r\nProgram/component terms: LICENSE-REVIEW.md and licenses/. Music rights are separate from software licenses.\r\nThis modeless window does not block playback or channel controls.\r\n";
+ if(source.find(L"Nintendo Music Studio 1.6.6b\r\n\r\n")==0){
+  std::wstring about=L"Nintendo Music Studio 1.6.6b\r\n\r\nMusic playback, waveforms/spectra, channel volume/mute and folder playback.\r\n\r\nNSF/NSFE, SPC, GBS, GSF, 2SF, USF, BCSTM/BCWAV, BRSTM/BNS, ADX, VGM/VGZ.\r\nAudio: MP3, WAV, OGG (Vorbis), FLAC. MIDI: MID/MIDI, format 0/1, SF2/DLS or Windows MIDI output.\r\nWii/GameCube: supported stream files; disc/ROM music extraction is not supported.\r\nNES ROM: verified Super Mario Bros. NROM32 programs. GBA ROM: verified Super Mario Advance 1-4 revisions; not universal ROM support.\r\n\r\nF6 Waveform/Spectrum, F7 Spectrum style, F9 Recording view, F12 Remote, F8 MIDI bank.\r\nThe remote includes legacy waveform and Corrscope waveform options.\r\n\r\nProgram/component terms: LICENSE-REVIEW.md and licenses/. Music rights are separate from software licenses.\r\nThis modeless window does not block playback or channel controls.\r\n";
   auto licenses=source.find(L"Embedded component notices / licenses:");if(licenses!=std::wstring_view::npos)about+=source.substr(licenses);return about;
  }
  for(auto &item:words)if(source==item.first)return std::wstring(item.second);

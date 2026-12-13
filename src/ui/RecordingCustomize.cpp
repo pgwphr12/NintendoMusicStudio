@@ -62,6 +62,7 @@ void Window::updateRecordingEditor(bool force){
  recordingSelection_=keys.empty()?-1:std::clamp(recordingSelection_,0,int(keys.size()-1));SendDlgItemMessageW(h,2801,CB_SETCURSEL,recordingSelection_,0);
  for(int id:{2801,2802,2803,2804,2805,2806,2824,2832,2833})EnableWindow(GetDlgItem(h,id),!keys.empty());
  if(recordingSelection_>=0)channelInputs(h,recordingDraft_.channel(keys[size_t(recordingSelection_)]));
+ SendDlgItemMessageW(h,2834,BM_SETCHECK,recordingDraft_.laneBorders?BST_CHECKED:BST_UNCHECKED,0);
  SendDlgItemMessageW(h,2830,BM_SETCHECK,recordingDraft_.edgeToEdge?BST_CHECKED:BST_UNCHECKED,0);
  SendDlgItemMessageW(h,2831,BM_SETCHECK,recordingDraft_.pitchColors?BST_CHECKED:BST_UNCHECKED,0);
  SendDlgItemMessageW(h,2827,CB_SETCURSEL,recordingDraft_.laneStyle,0);put(h,2828,hex(recordingDraft_.laneBackground));
@@ -74,6 +75,7 @@ void Window::updateRecordingEditor(bool force){
 }
 void Window::applyRecordingEditor(){
  auto h=recordingEditor_;auto next=recordingDraft_;captureChannel(h,next,recordingEditorKeys_,recordingSelection_);
+ next.laneBorders=SendDlgItemMessageW(h,2834,BM_GETCHECK,0,0)==BST_CHECKED;
  next.pitchColors=SendDlgItemMessageW(h,2831,BM_GETCHECK,0,0)==BST_CHECKED;
  next.edgeToEdge=SendDlgItemMessageW(h,2830,BM_GETCHECK,0,0)==BST_CHECKED;next.laneStyle=int(SendDlgItemMessageW(h,2827,CB_GETCURSEL,0,0));if(next.laneStyle<0||next.laneStyle>2)throw std::runtime_error("Choose a lane background style.");next.laneBackground=color(h,2828);next.background=color(h,2807);next.face=input(h,2809);if(next.face.empty()||next.face.size()>31||next.face.find_first_of(L"\r\n\t")!=std::wstring::npos)throw std::runtime_error("Enter a font family, at most 31 characters.");
  next.fontSize=number(h,2810,0,72);next.lineWidth=number(h,2813,1,8);next.columns=int(SendDlgItemMessageW(h,2814,CB_GETCURSEL,0,0));
@@ -81,7 +83,6 @@ void Window::applyRecordingEditor(){
  next.labelPosition=int(SendDlgItemMessageW(h,2819,CB_GETCURSEL,0,0));next.labelX=number(h,2820,-200,200);next.labelY=number(h,2821,-200,200);
  next.bold=SendDlgItemMessageW(h,2812,BM_GETCHECK,0,0)==BST_CHECKED;next.showNames=SendDlgItemMessageW(h,2822,BM_GETCHECK,0,0)==BST_CHECKED;
  if(next.columns<0||next.columns>4||next.labelPosition<0||next.labelPosition>5)throw std::runtime_error("Choose a layout and label position.");
- if(preferencesEnabled_&&!next.save(RecordingStyle::path(desktop::Settings::path())))throw std::runtime_error("Cannot save recording customization.");
  recordingStyle_=next;recordingDraft_=std::move(next);labelCacheKey_=0;InvalidateRect(hwnd_,nullptr,FALSE);
 }
 void Window::localizeRecordingEditor(){
@@ -99,7 +100,7 @@ void Window::showRecordingEditor(){
  wc.lpfnWndProc=[](HWND h,UINT m,WPARAM a,LPARAM b)->LRESULT{
   auto self=reinterpret_cast<Window*>(GetWindowLongPtrW(h,GWLP_USERDATA));
   if(m==WM_CREATE){self=static_cast<Window*>(reinterpret_cast<CREATESTRUCTW*>(b)->lpCreateParams);SetWindowLongPtrW(h,GWLP_USERDATA,reinterpret_cast<LONG_PTR>(self));
-   ctl(h,L"STATIC",L"녹화뷰에서만 적용됩니다. 색상은 #RRGGBB, 빈칸은 기본값입니다.",0,20,12,710,24);
+   ctl(h,L"STATIC",L"자동 저장되지 않습니다. 다시 쓰려면 설정을 파일로 저장하세요.",0,20,12,710,24);
    auto edit=[&](int id,int x,int y,int w){return ctl(h,L"EDIT",L"",id,x,y,w,27,WS_BORDER|WS_TABSTOP|ES_AUTOHSCROLL);};
    auto label=[&](const wchar_t*t,int x,int y,int w=100){ctl(h,L"STATIC",t,0,x,y,w,24);};
    label(L"전체 배경색",20,52);edit(2807,120,48,130);ctl(h,L"BUTTON",L"색상 선택",2808,260,48,100,28,WS_TABSTOP);
@@ -124,7 +125,11 @@ void Window::showRecordingEditor(){
    ctl(h,L"BUTTON",L"파형 좌우 끝 맞춤",2830,20,510,340,28,BS_AUTOCHECKBOX|WS_TABSTOP);
    ctl(h,L"BUTTON",L"전체 채널 음높이 색상",2831,20,550,340,28,BS_AUTOCHECKBOX|WS_TABSTOP);
    label(L"칸 색상 (단색)",400,536,200);edit(2828,400,560,160);ctl(h,L"BUTTON",L"색상 선택",2829,580,560,155,28,WS_TABSTOP);
-   ctl(h,L"BUTTON",L"전체 초기화",2825,20,610,160,34,WS_TABSTOP);ctl(h,L"BUTTON",L"적용",2823,490,610,115,34,WS_TABSTOP);ctl(h,L"BUTTON",L"닫기",2826,620,610,115,34,WS_TABSTOP);
+   ctl(h,L"BUTTON",L"파형 칸 테두리 표시",2834,20,580,340,26,BS_AUTOCHECKBOX|WS_TABSTOP);
+   ctl(h,L"BUTTON",L"파일 불러오기…",2835,20,610,170,34,WS_TABSTOP);
+   ctl(h,L"BUTTON",L"파일로 저장…",2836,205,610,170,34,WS_TABSTOP);
+   ctl(h,L"BUTTON",L"기존 녹화뷰로 복원",2825,400,610,335,34,WS_TABSTOP);
+   ctl(h,L"BUTTON",L"적용",2823,490,654,115,34,WS_TABSTOP);ctl(h,L"BUTTON",L"닫기",2826,620,654,115,34,WS_TABSTOP);
    SetTimer(h,1,250,nullptr);return 0;
   }
   if(!self)return DefWindowProcW(h,m,a,b);
@@ -148,7 +153,23 @@ void Window::showRecordingEditor(){
       }
      }
      else if(id==2824){if(self->recordingSelection_>=0){self->recordingDraft_.channels.erase(self->recordingEditorKeys_.at(size_t(self->recordingSelection_)));channelInputs(h,{});}}
-     else if(id==2825){self->recordingDraft_={};self->updateRecordingEditor(true);}
+     else if(id==2825){self->recordingDraft_={};self->updateRecordingEditor(true);self->applyRecordingEditor();}
+     else if(id==2835||id==2836){
+      wchar_t file[32768]{};if(id==2836)wcscpy_s(file,L"Recording.nmsrecording");
+      OPENFILENAMEW dialog{sizeof(dialog)};dialog.hwndOwner=h;dialog.lpstrFile=file;dialog.nMaxFile=32768;
+      dialog.lpstrFilter=L"Recording appearance (*.nmsrecording;*.recording)\0*.nmsrecording;*.recording\0All files (*.*)\0*.*\0\0";
+      dialog.lpstrDefExt=L"nmsrecording";dialog.Flags=OFN_EXPLORER|OFN_NOCHANGEDIR|OFN_PATHMUSTEXIST|(id==2836?OFN_OVERWRITEPROMPT:OFN_FILEMUSTEXIST);
+      if(id==2836?GetSaveFileNameW(&dialog):GetOpenFileNameW(&dialog)){
+       if(id==2836){self->applyRecordingEditor();if(!self->recordingStyle_.save(file))throw std::runtime_error("Cannot save recording appearance file.");}
+       else{
+        const std::filesystem::path path(file);std::error_code ec;const auto bytes=std::filesystem::file_size(path,ec);
+        if(ec||bytes>262144)throw std::runtime_error("Cannot read recording appearance file.");
+        std::ifstream in(path,std::ios::binary);std::string header;std::getline(in,header);if(!header.empty()&&header.back()=='\r')header.pop_back();
+        if(!in||header!="version=1")throw std::runtime_error("This is not a recording appearance file.");
+        RecordingStyle imported;imported.load(path);self->recordingDraft_=std::move(imported);self->updateRecordingEditor(true);self->applyRecordingEditor();
+       }
+      }else if(CommDlgExtendedError())throw std::runtime_error("Cannot open the recording appearance file dialog.");
+     }
      else if(id==2826)SendMessageW(h,WM_CLOSE,0,0);return 0;
     }
    }
@@ -160,6 +181,6 @@ void Window::showRecordingEditor(){
  if(!RegisterClassW(&wc)&&GetLastError()!=ERROR_CLASS_ALREADY_EXISTS)throw std::runtime_error("Cannot create recording customization window.");
  recordingEditor_=CreateWindowExW(WS_EX_TOOLWINDOW|WS_EX_CONTROLPARENT,wc.lpszClassName,L"녹화뷰 꾸미기",WS_OVERLAPPED|WS_CAPTION|WS_SYSMENU,CW_USEDEFAULT,CW_USEDEFAULT,780,590,hwnd_,nullptr,wc.hInstance,this);
  if(!recordingEditor_)throw std::runtime_error("Cannot open recording customization window.");
- updateRecordingEditor(true);localizeRecordingEditor();rememberUiTree(recordingEditor_);fitToolWindow(recordingEditor_,760,666);ShowWindow(recordingEditor_,desktop::automatedSession()?SW_SHOWNOACTIVATE:SW_SHOWNORMAL);
+ updateRecordingEditor(true);localizeRecordingEditor();rememberUiTree(recordingEditor_);fitToolWindow(recordingEditor_,760,710);ShowWindow(recordingEditor_,desktop::automatedSession()?SW_SHOWNOACTIVATE:SW_SHOWNORMAL);
 }
 }

@@ -189,7 +189,7 @@ void Window::showAbout() {
             auto font = GetStockObject(DEFAULT_GUI_FONT);
             HWND body = CreateWindowExW(
                 WS_EX_CLIENTEDGE, L"EDIT",
-                L"Nintendo Music Studio 1.6.6\r\n\r\n재생 · 파형/스펙트럼 · 채널 음량/음소거 · 폴더 "
+                L"Nintendo Music Studio 1.6.6b\r\n\r\n재생 · 파형/스펙트럼 · 채널 음량/음소거 · 폴더 "
                 L"재생\r\n\r\n"
                 L"NSF/NSFE · SPC · GBS · GSF · 2SF · USF · BCSTM/BCWAV · BRSTM/BNS · ADX · VGM/VGZ\r\n"
                 L"Wii/GameCube: 검증된 BRSTM/BNS/ADX 스트림 파일만. 디스크 이미지/ROM 음악 추출은 미지원\r\n"
@@ -320,7 +320,7 @@ bool Window::open(const std::filesystem::path &p) {
         virtualMidiLoaded_.clear();virtualMidiPending_.clear();virtualMidiFailed_.clear();virtualMidiError_.clear();
         loadChannelWaveformZooms();
         setUiText(hwnd_,
-                       (L"Nintendo Music Studio · 1.6.6 — " + file_.filename().wstring()).c_str());
+                       (L"Nintendo Music Studio · 1.6.6b — " + file_.filename().wstring()).c_str());
         playlist_ = std::move(playlist);
         // Opening any supported music file, including a dropped stream, starts playback.
         player_.play();
@@ -354,7 +354,7 @@ void Window::selectFolder(size_t index, bool play) {
     playlist_.current = index;
     file_ = path;
     loadChannelWaveformZooms();
-    setUiText(hwnd_, (L"Nintendo Music Studio · 1.6.6 — " + file_.filename().wstring()).c_str());
+    setUiText(hwnd_, (L"Nintendo Music Studio · 1.6.6b — " + file_.filename().wstring()).c_str());
 
     drag_ = -1;
     message_.clear();
@@ -700,6 +700,23 @@ void Window::paint(HDC dc, int width, int height) {
         if(!recording_||recordingStyle_.laneStyle!=2)
             fill(dc, {cell.x, y, cell.x + cell.width, y + lane - gap},
                  recording_&&recordingStyle_.laneStyle==1?COLORREF(recordingStyle_.laneBackground>=0?recordingStyle_.laneBackground:RGB(18,24,35)):(i % 2 ? RGB(16,22,32):RGB(18,24,35)));
+        if(recording_&&recordingStyle_.laneBorders){
+            // Outline only: no fill, grid, padding or waveform geometry changes.
+            int left=cell.x,right=cell.x+cell.width;
+            if(recordingStyle_.edgeToEdge){
+                if(cell.x==recordingStyle_.cell(0,count).x)left=0;
+                if(cell.x==recordingStyle_.cell(count-1,count).x)right=1920;
+            }
+            const COLORREF bg=recordingStyle_.laneStyle==2?COLORREF(recordingStyle_.background<0?0:recordingStyle_.background):
+                recordingStyle_.laneStyle==1?COLORREF(recordingStyle_.laneBackground<0?RGB(18,24,35):recordingStyle_.laneBackground):(i%2?RGB(16,22,32):RGB(18,24,35));
+            const bool light=(GetRValue(bg)*299+GetGValue(bg)*587+GetBValue(bg)*114)>128000;
+            auto tint=[&](int v){return light?std::max(0,v-24):std::min(255,v+24);};
+            const int saved=SaveDC(dc);
+            SelectObject(dc,GetStockObject(DC_PEN));SelectObject(dc,GetStockObject(NULL_BRUSH));
+            SetDCPenColor(dc,RGB(tint(GetRValue(bg)),tint(GetGValue(bg)),tint(GetBValue(bg))));
+            Rectangle(dc,left,y,right,y+lane-gap);
+            RestoreDC(dc,saved);
+        }
         static const RecordingStyle::Channel emptyRecordingChannel;
         const auto& styleChannel=recording_?recordingStyle_.channel(recordingChannelKey(c)):emptyRecordingChannel;
         COLORREF color = states[c].mute ? RGB(96, 103, 119) : recording_?COLORREF(styleChannel.wave>=0?styleChannel.wave:RGB(255,255,255)):colors[c % 8];
@@ -1640,7 +1657,7 @@ int Window::run(HINSTANCE instance, const std::filesystem::path &initial,
                            GetEnvironmentVariableW(L"NGMV_SETTINGS_TEST_FILE", nullptr, 0) > 0);
     if (preferencesEnabled_) {
         preferences_.load(desktop::Settings::path());
-        recordingStyle_.load(RecordingStyle::path(desktop::Settings::path()));
+        // Recording appearance starts from defaults; presets are loaded explicitly by the user.
         setUiLanguage(preferences_.get("uiLanguage",1,0,1)!=0);
         player_.showAllChannels(preferences_.get("showAllChannels",0,0,1)!=0);
         player_.equalizerEnabled(preferences_.get("eqEnabled",0,0,1)!=0);
@@ -1711,7 +1728,7 @@ int Window::run(HINSTANCE instance, const std::filesystem::path &initial,
     RegisterClassW(&wc);
     RECT r{0, 0, width, height};
     AdjustWindowRect(&r, WS_OVERLAPPEDWINDOW, FALSE);
-    hwnd_ = CreateWindowW(wc.lpszClassName, L"Nintendo Music Studio · 1.6.6", WS_OVERLAPPEDWINDOW,
+    hwnd_ = CreateWindowW(wc.lpszClassName, L"Nintendo Music Studio · 1.6.6b", WS_OVERLAPPEDWINDOW,
                           screenshot.empty() ? CW_USEDEFAULT : -20000,
                           screenshot.empty() ? CW_USEDEFAULT : -20000, r.right - r.left,
                           r.bottom - r.top, nullptr, nullptr, instance, this);

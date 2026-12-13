@@ -1,3 +1,8 @@
+# 1.6.6b
+
+- Optional subtle recording-view lane borders, off by default.
+- Recording appearance is session-only, with explicit preset file save/load and immediate default-view restore.
+
 # 1.6.6
 
 ## 1.6.6 — Corrscope 음높이 색상

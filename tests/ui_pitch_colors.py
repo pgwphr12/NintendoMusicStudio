@@ -2,6 +2,7 @@ from pathlib import Path
 import ctypes as C
 from ctypes import wintypes as W
 import os,subprocess,sys,time,wave,struct,math,json
+from recording_file_dialog import choose
 exe=Path(sys.argv[1]).resolve();out=Path(sys.argv[2]).resolve();out.mkdir(parents=True,exist_ok=True)
 audio=out/'fixture.vgm';data=bytearray(0x100);data[:4]=b'Vgm '
 struct.pack_into('<I',data,8,0x150);struct.pack_into('<I',data,0x0c,3579545);struct.pack_into('<I',data,0x34,0xcc)
@@ -82,6 +83,7 @@ def set_combo(parent,id,index):
  combo=u.GetDlgItem(parent,id);send(combo,0x14e,index);send(parent,0x111,(1<<16)|id,combo)
 
 results=[]
+profile=out/'pitch.nmsrecording'
 for session in range(2):
  env=dict(os.environ,SDL_AUDIODRIVER='dummy',NGMV_TEST_SESSION='pitch-colors-'+str(session),NGMV_TEST_SNAPSHOT_MS='120000',NGMV_SETTINGS_TEST_FILE=str(settings))
  p=subprocess.Popen([str(exe),'--snapshot',str(audio),str(out/('main'+str(session)+'.bmp')),'--size=1920x1080'],env=env,creationflags=subprocess.CREATE_NO_WINDOW)
@@ -96,7 +98,9 @@ for session in range(2):
    set_combo(custom,2801,0);set_combo(custom,2832,2);press(custom,2823)
    set_combo(custom,2801,1);edit(custom,2803,'#00FF00');set_combo(custom,2832,1);press(custom,2823)
   else:
-   assert send(u.GetDlgItem(custom,2831),0xf0)==1
+   assert send(u.GetDlgItem(custom,2831),0xf0)==0,'Appearance auto-restored without loading a file'
+   choose(u,send,find,wait,p.pid,custom,2835,profile)
+   wait(lambda:send(u.GetDlgItem(custom,2831),0xf0)==1)
    for channel in [0,1]:set_combo(custom,2801,channel);assert send(u.GetDlgItem(custom,2832),0x147)==0
    assert text(u.GetDlgItem(custom,2803))=='#00FF00'
    # Restore the selected-only arrangement after checking restart persistence.
@@ -125,6 +129,7 @@ for session in range(2):
   # Compare dimensions/positions of every interactive child to its client.
   cr=W.RECT();u.GetClientRect(custom,C.byref(cr));bounds=rect(custom)
   capture(custom,'customization'+str(session))
+  if session==0:choose(u,send,find,wait,p.pid,custom,2836,profile)
   if session==1:
    press(custom,2831);press(custom,2823);time.sleep(.2);capture(main,'fixed-restored')
    assert colored(rgb_counts(out/'fixed-restored.bmp',52,16+lane-10))==0

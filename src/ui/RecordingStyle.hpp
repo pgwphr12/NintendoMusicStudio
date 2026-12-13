@@ -17,7 +17,7 @@ struct RecordingStyle {
     std::wstring face=L"Segoe UI";
     int fontSize=0,lineWidth=2,columns=0,marginX=0,marginY=16,gapX=32,gapY=8;
     int labelPosition=0,labelX=0,labelY=0,background=-1,laneStyle=2,laneBackground=-1;
-    bool bold=true,showNames=true,edgeToEdge=true,pitchColors=false;
+    bool bold=true,showNames=true,edgeToEdge=true,pitchColors=false,laneBorders=false;
     bool colorByPitch(const std::string& key)const{const int mode=channel(key).pitchColor;return mode<0?pitchColors:mode==1;}
     void colorModeForAll(int mode){pitchColors=mode==1;for(auto& item:channels)item.second.pitchColor=-1;}
     static std::filesystem::path path(std::filesystem::path settings){settings+=L".recording";return settings;}
@@ -51,6 +51,7 @@ struct RecordingStyle {
             set("marginX",marginX,0,200);set("marginY",marginY,0,200);set("gapX",gapX,0,120);set("gapY",gapY,0,60);
             set("position",labelPosition,0,5);set("labelX",labelX,-200,200);set("labelY",labelY,-200,200);set("background",background,-1,0xffffff);set("laneStyle",laneStyle,0,2);set("laneBackground",laneBackground,-1,0xffffff);
             if(k=="edgeToEdge"&&(value==0||value==1))edgeToEdge=value!=0;
+            if(k=="laneBorders"&&(value==0||value==1))laneBorders=value!=0;
             if(k=="pitchColors"&&(value==0||value==1))pitchColors=value!=0;
             if(k.rfind("pitch.",0)==0&&value>=-1&&value<=1&&channels.size()<256)channels[k.substr(6)].pitchColor=value;
             if(k=="bold"&&(value==0||value==1))bold=value!=0;if(k=="names"&&(value==0||value==1))showNames=value!=0;
@@ -59,6 +60,7 @@ struct RecordingStyle {
     }
     bool save(const std::filesystem::path& file)const{
         std::ostringstream s;s<<"version=1\nfont="<<encode(face)<<"\nsize="<<fontSize<<"\nwidth="<<lineWidth<<"\ncolumns="<<columns<<"\nmarginX="<<marginX<<"\nmarginY="<<marginY<<"\ngapX="<<gapX<<"\ngapY="<<gapY<<"\nposition="<<labelPosition<<"\nlabelX="<<labelX<<"\nlabelY="<<labelY<<"\nbackground="<<background<<"\nlaneStyle="<<laneStyle<<"\nlaneBackground="<<laneBackground<<"\nedgeToEdge="<<edgeToEdge<<"\nbold="<<bold<<"\nnames="<<showNames<<'\n';
+        s<<"laneBorders="<<laneBorders<<'\n';
         s<<"pitchColors="<<pitchColors<<'\n';
         for(const auto& entry:channels){const auto& k=entry.first;const auto& v=entry.second;if(!v.name.empty())s<<"name."<<k<<'='<<encode(v.name)<<'\n';if(v.wave>=0)s<<"wave."<<k<<'='<<v.wave<<'\n';if(v.label>=0)s<<"label."<<k<<'='<<v.label<<'\n';if(v.pitchColor>=0)s<<"pitch."<<k<<'='<<v.pitchColor<<'\n';}
         if(s.str().size()>262144)return false;std::error_code ec;std::filesystem::create_directories(file.parent_path(),ec);if(ec)return false;
